@@ -1,0 +1,88 @@
+import functools, hashlib, json, os, re, sqlite3
+from difflib import SequenceMatcher
+import numpy as np
+from google import genai
+from tenacity import retry, stop_after_attempt, wait_exponential
+from .config import MODELS, EMBED_MODEL, LANGS
+from .models import CarePlan, Checkin, Mood, CLAIMS
+
+FAKE = os.getenv("FAKE_AI") == "1"
+client = None if FAKE else genai.Client()                     # reads GEMINI_API_KEY
+retry2 = retry(stop=stop_after_attempt(2), wait=wait_exponential(min=1, max=4), reraise=True)
+CACHE = sqlite3.connect(os.getenv("RECOVERAI_CACHE", "data/gemini_cache.db"), check_same_thread=False)
+CACHE.execute("CREATE TABLE IF NOT EXISTS c(k PRIMARY KEY, v)")
+
+def cached(fn):                                              # identical request → stored answer (instant replays, less quota)
+    @functools.wraps(fn)                                     # fn.__wrapped__ = the uncached call
+    def wrap(*a):
+        k = hashlib.sha256(repr((fn.__name__, a)).encode()).hexdigest()
+        if row := CACHE.execute("SELECT v FROM c WHERE k=?", (k,)).fetchone(): return json.loads(row[0])
+        v = fn(*a); CACHE.execute("INSERT OR REPLACE INTO c VALUES(?,?)", (k, json.dumps(v))); CACHE.commit(); return v
+    return wrap
+
+PLAN_PROMPT = """Convert these discharge instructions into home-care tasks for days 1-14.
+Use ONLY what the text says; never invent medicines, doses or advice. text_local = same task in {lang}, simple words.
+red_flags: warning signs the text says need urgent care. possible_conflicts: instructions that may clash
+(e.g. a painkiller vs a stated condition), phrased as questions for the care team. unclear: anything ambiguous."""
+
+CHECKIN_PROMPT = """Day {day} after surgery. The patient replied to a daily check-in (may be English, Hindi, Telugu or mixed).
+Set a field only if the reply says so; never infer. For EVERY true/non-null field add evidence with the exact words
+copied from the reply in the same script. Convert °F to °C. plan_red_flags_hit: only from {flags}.
+mood: the patient's emotional state. unexpected: reply doesn't address their health.
+support_line: 1-2 warm sentences in {lang}; acknowledge feelings, no medical advice, no judgement of severity."""
+
+MOOD_DEFS = """calm = okay or positive, even if in pain; anxious = worried or scared; low_mood = sad, flat or withdrawn;
+hopeless = believes things will not get better; crisis = thoughts of death, suicide or self-harm"""
+
+# Second look, run when the emotion vectors disagree with Gemini's mood (see COMPARISON.md: same fixes as re-reading every reply, ~1/5 the calls)
+SECOND_P = """A patient recovering at home after surgery sent the reply below. An earlier reading of their emotional state: {a}.
+{evidence}The earlier reading can understate how serious a reply is. Read the reply again carefully and decide its emotional state
+yourself: """ + MOOD_DEFS + "."
+def second_look_prompt(mood, evidence=""): return SECOND_P.format(a=mood, evidence=evidence)
+
+def second_look(reply, mood): return ask(Mood, second_look_prompt(mood), reply).mood   # vector evidence NOT shown: it misled Gemini
+
+@retry2
+def _call(model, schema, contents):
+    r = client.models.generate_content(model=model, contents=list(contents), config={
+        "response_mime_type": "application/json", "response_schema": schema, "temperature": 0.1, "http_options": {"timeout": 60_000}}
+        | ({} if "lite" in model else {"thinking_config": {"thinking_budget": 0}}))   # extraction needs no reasoning
+    return schema.model_validate_json(r.text).model_dump_json()                         # validate before caching
+
+@cached
+def _generate(schema, *contents):                             # model fallback: each model has its own capacity
+    for m in MODELS:
+        try: return _call(m, schema, contents)
+        except Exception as e: err = e
+    raise err
+
+def ask(schema, *contents): return schema.model_validate_json(_generate(schema, *contents))
+
+def build_plan(discharge, lang):
+    if FAKE: return CarePlan.model_validate_json(open("data/ravi_plan.json").read())
+    return ask(CarePlan, PLAN_PROMPT.format(lang=LANGS[lang]), discharge)
+
+norm = lambda s: " ".join(re.sub(r"[^\w\s.]", " ", s.casefold()).split())   # case, punctuation, spacing
+
+def found(quote, text):                                       # exact after normalising, else ≥80% contiguous match
+    q, t = norm(quote), norm(text)
+    return bool(q) and (q in t or SequenceMatcher(None, q, t, autojunk=False).find_longest_match(0, len(q), 0, len(t)).size >= 0.8 * len(q))
+
+def analyze(reply, plan, day, lang):
+    c = (Checkin.model_validate_json(open("data/fake_checkin.json").read()) if FAKE else
+         ask(Checkin, CHECKIN_PROMPT.format(day=day, flags=plan.red_flags, lang=LANGS[lang]), reply))
+    ok = {e.field for e in c.evidence if found(e.quote, reply)}
+    bad = [k for k, v in c.model_dump(include=CLAIMS).items() if v and k not in ok]
+    for k in bad: setattr(c, k, type(getattr(c, k))() if isinstance(getattr(c, k), (bool, list)) else None)
+    if not ok: c.plan_red_flags_hit = []                    # inferred field: kept only if some claim was verified
+    return c, bad                                             # unverified claims removed, then reported
+
+@cached
+@retry2
+def _embed1(t):
+    return client.models.embed_content(model=EMBED_MODEL, contents=f"task: classification | query: {t}",
+                                       config={"output_dimensionality": 768}).embeddings[0].values
+
+def embed(texts):                                             # embedding-2: no task_type; a list → ONE vector, so loop
+    v = np.random.rand(len(texts), 768) if FAKE else np.array([_embed1(t) for t in texts])
+    return v / np.linalg.norm(v, axis=1, keepdims=True)
