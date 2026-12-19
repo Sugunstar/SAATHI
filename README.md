@@ -1,0 +1,67 @@
+# RecoverAI: catching trouble after surgery, at home
+
+**EPOCH ZERO 2026 · Domain: AI for Healthcare · Problem statement 2.2: Home Alone After Surgery**
+
+More than 40% of surgical complications show up after the patient is home, and in Indian hospitals only about 25% of patients understand all of their discharge instructions. RecoverAI turns a discharge summary into a simple day-by-day plan in the patient's language. It then checks in every day and reads each reply for **physical warning signs, emotional decline and silence**. The care team gets a queue sorted by who needs attention first, and every flag shows the rule that fired and the patient's own words. The AI never diagnoses: it flags, explains and escalates, and clinicians decide.
+
+> All data is synthetic. This is a prototype, not a medical device.
+
+## How the AI works
+
+| Step | AI | Why |
+|---|---|---|
+| Discharge summary → task plan (English + patient language), red flags, **possible medicine clashes** | Gemini `gemini-3.8-flash`, structured JSON output | Turns messy clinical text into a strict schema in one call |
+| Daily reply → typed symptoms (temperature in °C, pain 0–10, wound signs…), **evidence quotes**, mood label, supportive line | Gemini `gemini-3.8-flash`, structured JSON output | Handles vague, code-mixed replies ("thoda bukhar 100.8 hai"). Every claimed symptom must quote the reply, and quotes are verified in code, so a made-up symptom is removed and flagged for review. |
+| Reply → **emotion vector** scores and valence, compared with the patient's own baseline | Gemini `gemini-embedding-2` + numpy | Each emotion (calm, anxious, low mood, hopeless, crisis) is the centroid of about 15–20 multilingual anchor sentences. A reply is scored by cosine similarity, which is repeatable, cheap and trackable over days. |
+| 🟢 / 🟡 / 🔴 decision | **No LLM**: a table of deterministic rules | Safety decisions must be predictable and testable. Emotion rules fire only when the embedding *and* Gemini's mood label both say negative. |
+
+That's 2 API calls per check-in. Urgent and crisis messages are hand-written per language, never generated.
+
+**What the emotion vectors add (measured in [COMPARISON.md](COMPARISON.md)):** Gemini reads single replies better than the vectors do, so the vectors don't overrule it. Instead, when the vectors' emotion differs from Gemini's, Gemini reads the reply a second time. On 68 test replies this fixed all 3 crisis replies Gemini had softened to "hopeless", for 13 extra calls instead of 68. The vectors also give a mood score the dashboard can chart, and they keep detecting crisis when Gemini is unavailable.
+
+**Resilience:** if a model is overloaded, calls fall back from `gemini-3.8-flash` to `gemini-3.6-flash` to `gemini-3.5-flash-lite`, with a 60-second timeout and retries. If the AI still fails, the check-in is escalated to 🟡 for manual review, and the emotion vectors (a separate embedding quota) still check for crisis: they caught 9 of 12 crisis replies in testing, where the keyword list caught 0. Identical requests are answered from a local cache (`data/gemini_cache.db`), so scripted demo replies replay instantly and spend no quota. New free-text replies always go to Gemini.
+
+## Architecture
+
+```
+static/index.html  ── fetch ──>  server.py (FastAPI)  ──>  recoverai/pipeline.run_checkin()
+ Care team · Patient · New patient                          ├─ ai.py       Gemini: plan, analysis, embeddings
+                                                            ├─ emotion.py  EmotionEngine (provider-agnostic)
+                                                            ├─ rules.py    RULES table → status + reasons
+                                                            └─ db.py       SQLite (patients, check-ins)
+```
+
+Full requirements and high- and low-level design: [PLAN.md](PLAN.md).
+
+## Run it
+
+```bash
+uv venv .venv && uv pip install -r requirements.txt --python .venv/bin/python
+cp .env.example .env            # then put your key in GEMINI_API_KEY=
+.venv/bin/python -m recoverai.emotion build      # embed the anchor sentences once → data/emotions.npz
+.venv/bin/python -m recoverai.emotion eval       # accuracy on 40 labelled replies
+.venv/bin/python -m recoverai.compare            # vectors vs plain Gemini vs both → COMPARISON.md
+.venv/bin/uvicorn server:app --port 8765         # open http://localhost:8765
+```
+
+Without a key, run with `FAKE_AI=1`. The app then uses canned analysis and random embeddings, so the UI and the rules still work.
+
+## Tests
+
+```bash
+FAKE_AI=1 .venv/bin/python -m pytest -q          # rules, emotion maths, db + pipeline (no key needed)
+.venv/bin/python -m pytest -q tests/test_live.py # live Gemini smoke test (needs the key)
+```
+
+## Demo script
+
+1. **Care team** shows the queue, with seeded patients.
+2. **New patient → Use sample discharge → Generate plan with Gemini.** Possible clashes appear (ibuprofen with rivaroxaban). Edit the plan, then approve it.
+3. Select Ravi, then use **Play scripted reply** for days 1 and 2 (🟢, which sets the mood baseline), clicking **Advance day** after each.
+4. Day 3: "dard theek hai par khaane ka mann nahi, I'm tired of all this" gives low mood and a mood drop against the baseline: 🟡.
+5. Day 4: "thoda bukhar 100.8 hai, ghutne ke paas laal hai…" gives fever, redness, and a mood drop combined with a physical sign: 🔴, with quotes.
+6. Advance two days with no reply: 🟡, then 🔴 for silence.
+
+## Layout
+
+`recoverai/` core package (about 290 lines) · `server.py` HTTP layer · `static/index.html` UI · `data/` synthetic discharge, plans, anchors, eval set, demo script · `tests/` unit, integration and live tests.
