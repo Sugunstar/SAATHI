@@ -1,14 +1,14 @@
-"""Thin HTTP layer over recoverai/. Run: uvicorn server:app --reload  (FAKE_AI=1 to work without a key)."""
+"""Thin HTTP layer over saathi/. Run: uvicorn server:app --reload  (FAKE_AI=1 to work without a key)."""
 import json, os
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from recoverai import ai, db, pipeline
-from recoverai.config import MSG
-from recoverai.config import EMOTIONS, EMBED_MODEL, MODELS, PROVIDER
-from recoverai.emotion import EmotionEngine
-from recoverai.models import CarePlan, Status
+from saathi import ai, db, pipeline
+from saathi.config import MSG
+from saathi.config import EMOTIONS, EMBED_MODEL, MODELS, PROVIDER
+from saathi.emotion import EmotionEngine
+from saathi.models import CarePlan, Status
 
-app = FastAPI(title="RecoverAI")
+app = FastAPI(title="SAATHI")
 engine = EmotionEngine.load(ai.embed, EMOTIONS, EMBED_MODEL)   # the active provider's own emotion table
 TEMPLATE = json.load(open("data/fake_checkin.json"))            # full Checkin shape, reused for seeded history
 
