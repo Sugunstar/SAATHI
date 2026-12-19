@@ -1,4 +1,4 @@
-# Held-out test for `python -m recoverai.compare`. None of these sentences appear in anchors.yaml or emotion_eval.csv.
+# Held-out test for `python -m saathi.compare`. None of these sentences appear in anchors.yaml or emotion_eval.csv.
 # Labels are one person's judgement: have the team (and a Hindi/Telugu speaker) review them before quoting results.
 # Tags: plain, negation, pain_positive (in pain but in good spirits), idiom_trap (sounds like death, isn't),
 #       sarcasm, masked (says fine, isn't), indirect (crisis without the obvious words), short, flat.

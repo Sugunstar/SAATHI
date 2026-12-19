@@ -1,4 +1,4 @@
-# RecoverAI: Post-Surgery Home Recovery Companion (v2)
+# SAATHI: Post-Surgery Home Recovery Companion (v2)
 
 **Hackathon:** EPOCH ZERO (MIC Club, SNIST), 19 Dec 2026, 8 hours · **Problem statement:** 2.2 Home Alone After Surgery
 **AI:** Google Gemini API (marked **⭐ GEMINI**) · **Code philosophy:** lazy senior engineer. Write the fewest lines that do the job properly. Reuse what the libraries already give us.
@@ -126,7 +126,7 @@ flowchart LR
     DASH["Care team: queue, reasons, charts, review"]
     DEMO["Demo: advance day, scripted replies"]
   end
-  subgraph CORE["recoverai/ package"]
+  subgraph CORE["saathi/ package"]
     PIPE["pipeline.run_checkin()"]
     AI["ai.py: ask(), build_plan(), analyze(), embed()"]
     EMO["emotion.py: EmotionEngine (standalone SDK)"]
@@ -156,7 +156,7 @@ flowchart LR
 
 **Stack:** Python 3.11+ · `google-genai` · `pydantic` v2 · `numpy` · `tenacity` · `pyyaml` · `fastapi` + `uvicorn` · `sqlite3` (stdlib) · `pytest`. UI: one static HTML page, vanilla JS, Scrolltide UI tokens, plain-SVG charts, no build step. Deploy on Render (or any host that runs `uvicorn`).
 
-> **Build-day change (19 Dec):** the UI moved from Streamlit to FastAPI plus one HTML page, so it could follow the Scrolltide UI style (accessible tokens, SVG charts, responsive layout). The `recoverai/` core is unchanged. Streamlit-specific items (rows 15 and 21 of the review log, §5.10 notes) now map to: draft plan kept in page state, editable task table as plain inputs.
+> **Build-day change (19 Dec):** the UI moved from Streamlit to FastAPI plus one HTML page, so it could follow the Scrolltide UI style (accessible tokens, SVG charts, responsive layout). The `saathi/` core is unchanged. Streamlit-specific items (rows 15 and 21 of the review log, §5.10 notes) now map to: draft plan kept in page state, editable task table as plain inputs.
 
 ---
 
@@ -165,11 +165,11 @@ flowchart LR
 ### 5.1 Files and line budgets (about 550 lines in total)
 
 ```
-recoverai/
+saathi/
   config.py     ~35   model IDs, thresholds, hand-written messages (3 langs), crisis words
   models.py     ~45   Pydantic: Gemini-facing schemas (the contract)
   ai.py         ~60   Gemini client, prompts, quote verification, FAKE_AI mode
-  emotion.py    ~50   EmotionEngine + `python -m recoverai.emotion build|eval`
+  emotion.py    ~50   EmotionEngine + `python -m saathi.emotion build|eval`
   rules.py      ~50   RULES table + assess()
   db.py         ~45   sqlite, 2 tables, advance_day()
   pipeline.py   ~30   run_checkin() + patient_message()
@@ -354,7 +354,7 @@ class EmotionEngine:
     def drifts(vals: list[float]) -> list[float | None]:      # vs personal baseline = mean of first 2 check-ins
         return [None] * len(vals) if len(vals) < 3 else [None, None] + [v - (vals[0] + vals[1]) / 2 for v in vals[2:]]
 
-if __name__ == "__main__":                                    # python -m recoverai.emotion build|eval
+if __name__ == "__main__":                                    # python -m saathi.emotion build|eval
     import sys, csv, yaml
     from .ai import embed
     if sys.argv[1] == "build":
@@ -427,7 +427,7 @@ def assess(reply, c, bad, emo, hist):
 import json, sqlite3
 from .models import Status as S
 
-DB = sqlite3.connect("recoverai.db", check_same_thread=False); DB.row_factory = sqlite3.Row
+DB = sqlite3.connect("saathi.db", check_same_thread=False); DB.row_factory = sqlite3.Row
 DB.executescript("""
 CREATE TABLE IF NOT EXISTS patients(id INTEGER PRIMARY KEY, name, age, surgery, conditions, lang, plan, day INT DEFAULT 1);
 CREATE TABLE IF NOT EXISTS checkins(id INTEGER PRIMARY KEY, pid INT, day INT, reply, checkin, emotion,
@@ -542,7 +542,7 @@ page = st.sidebar.radio("Page", ["Care team", "Patient", "Admin", "Demo"]); st.s
 
 - `test_rules.py`: build `Checkin(...)` objects by hand. One test for each red rule, plus "max level wins", "emotion alone ≠ 🔴 (except crisis or sustained)", "unverified claim → S-AI-CHECK", and "missed days skipped in trend".
 - `test_emotion.py`: an `EmotionEngine.build` with a fake `embed` (one-hot vectors per class) gives the right `top`, valence in −1…1, and correct `drifts`.
-- Live: `python -m recoverai.emotion eval` prints accuracy. Screenshot it for the README.
+- Live: `python -m saathi.emotion eval` prints accuracy. Screenshot it for the README.
 
 ---
 
