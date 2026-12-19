@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecoverAI · Post-surgery recovery monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:where(.ux){--ux-bg:#f4f2ee;--ux-surface:#fff;--ux-surface-2:#f8f7f4;--ux-raise:#efede8;--ux-ink:#14171c;--ux-ink-2:#4a515b;--ux-ink-3:#656c76;
+  --ux-line:rgb(20 23 28/.08);--ux-line-2:rgb(20 23 28/.16);--ux-accent:#1f6fe5;--ux-on-accent:#fff;--ux-positive:#0a7049;--ux-negative:#b0302a;--ux-warning:#87570a;
+  --ux-font:Inter,system-ui,sans-serif;--ux-font-display:'Inter Tight',Inter,system-ui,sans-serif;--ux-font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --ux-radius:10px;--ux-radius-lg:16px;--ux-gap:12px;--ux-pad:18px;--ux-ease:cubic-bezier(.16,1,.3,1);--ux-ease-state:cubic-bezier(.4,0,.2,1)}
+body{margin:0} [hidden]{display:none!important}
+.ux{container-type:inline-size;min-height:100vh;background:var(--ux-bg);color:var(--ux-ink);font:13px/1.45 var(--ux-font);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+:where(.ux) :where(h1,h2,h3,p,ul,ol,li,table,th,td,figure){margin:0;padding:0;font:inherit;color:inherit}
+:where(.ux) :where(ul,ol){list-style:none}
+:where(.ux) :where(button,input,select,textarea){margin:0;font:inherit;color:inherit}
+.ux-card{border:1px solid var(--ux-line);border-radius:var(--ux-radius-lg);background:var(--ux-surface);padding:var(--ux-pad);min-width:0}
+.ux-label{font:500 11px/1.2 var(--ux-font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ux-ink-3)}
+.ux-num{font-family:var(--ux-font-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ux-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font:500 11.5px/1.5 var(--ux-font);font-variant-numeric:tabular-nums;background:var(--ux-raise);color:var(--ux-ink-2);white-space:nowrap}
+.ux-chip[data-tone=positive]{color:var(--ux-positive);background:color-mix(in srgb,var(--ux-positive) 12%,transparent)}
+.ux-chip[data-tone=negative]{color:var(--ux-negative);background:color-mix(in srgb,var(--ux-negative) 12%,transparent)}
+.ux-chip[data-tone=warning]{color:var(--ux-warning);background:color-mix(in srgb,var(--ux-warning) 14%,transparent)}
+.ux-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 14px;border:1px solid var(--ux-line-2);border-radius:8px;background:var(--ux-surface-2);color:var(--ux-ink);font:500 12.5px/1 var(--ux-font);cursor:pointer;transition:background 100ms var(--ux-ease-state)}
+.ux-button:hover{background:var(--ux-raise)} .ux-button[disabled]{opacity:.55;cursor:progress}
+.ux-button[data-variant=primary]{border-color:transparent;background:var(--ux-accent);color:var(--ux-on-accent)}
+.ux-button[data-variant=primary]:hover{background:color-mix(in srgb,var(--ux-accent) 86%,var(--ux-ink))}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px;border-radius:6px}
+.ux-input{width:100%;min-height:34px;padding:7px 10px;border:1px solid var(--ux-line-2);border-radius:8px;background:var(--ux-surface);font-size:13px}
+textarea.ux-input{resize:vertical;line-height:1.5}
+/* layout */
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 20px;border-bottom:1px solid var(--ux-line);background:var(--ux-surface)}
+.brand{font:600 15px/1 var(--ux-font-display);letter-spacing:-.01em} .brand span{color:var(--ux-accent)}
+.tabs{display:flex;gap:4px} .tabs button{border:0;background:none;padding:8px 10px;border-radius:8px;color:var(--ux-ink-2);cursor:pointer;font-weight:500}
+.tabs button[aria-current=page]{background:var(--ux-raise);color:var(--ux-ink)}
+.demo{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+main{padding:20px;max-width:1360px;margin:0 auto;display:grid;gap:var(--ux-gap)}
+h1{font:600 20px/1.2 var(--ux-font-display);letter-spacing:-.015em} h2{font-weight:600;font-size:14px} .sub{color:var(--ux-ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ux-gap)}
+.kpi .ux-num{display:block;font-size:30px;font-weight:600;margin-top:6px} .kpi p{color:var(--ux-ink-2);font-size:12px;margin-top:2px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ux-gap);align-items:start}
+.stack{display:grid;gap:14px}
+table{width:100%;border-collapse:collapse} th{text-align:left;padding:0 8px 8px} td{padding:10px 8px;border-top:1px solid var(--ux-line);vertical-align:top}
+tbody tr.pick{cursor:pointer} tbody tr.pick:hover{background:var(--ux-surface-2)} tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--ux-accent) 7%,transparent)}
+.num{text-align:right;font-variant-numeric:tabular-nums} .muted{color:var(--ux-ink-3)} .wrap{overflow-x:auto}
+.reasons li{display:grid;align-items:start;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--ux-line)} .reasons li:first-child{border-top:0}
+q{color:var(--ux-ink-2);font-style:italic} .code{font:500 11px var(--ux-font-mono);color:var(--ux-ink-3)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:var(--ux-gap)} svg text{font:500 10.5px var(--ux-font-mono);fill:var(--ux-ink-3)}
+.review{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .review select{width:auto} .review input{flex:1;min-width:140px;width:auto}
+.phone{max-width:460px;width:100%;justify-self:center} .bubble{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}
+.me{background:var(--ux-accent);color:var(--ux-on-accent);justify-self:end;border-bottom-right-radius:4px} .bot{background:var(--ux-raise);border-bottom-left-radius:4px}
+.chat{display:grid;gap:8px;max-height:340px;overflow:auto;padding:4px 0}
+.tasks li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--ux-line)} .tasks li:first-child{border-top:0}
+.form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} .form label{display:grid;gap:5px} .full{grid-column:1/-1}
+.warn{border-left:3px solid var(--ux-warning);padding:8px 12px;background:color-mix(in srgb,var(--ux-warning) 8%,transparent);border-radius:6px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ux-ink);color:var(--ux-surface);padding:10px 16px;border-radius:10px;max-width:min(92vw,560px);opacity:0;transition:opacity 150ms var(--ux-ease);pointer-events:none}
+.toast.on{opacity:1}
+.skel{height:120px;border-radius:var(--ux-radius-lg);background:linear-gradient(90deg,var(--ux-raise),var(--ux-surface-2),var(--ux-raise));background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}.toast{transition:none}}
+@container (max-width:1100px){.split{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}
+@container (max-width:640px){.top{position:static}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.demo{margin-left:0}.form{grid-template-columns:1fr}.hide-sm{display:none}main{padding:12px}}
+</style>
+</head>
+<body>
+<div class="ux" data-theme="light">
+  <header class="top">
+    <div class="brand">Recover<span>AI</span></div>
+    <nav class="tabs" aria-label="Views">
+      <button data-view="care">Care team</button><button data-view="patient">Patient view</button><button data-view="new">New patient</button>
+    </nav>
+    <span class="ux-chip">Synthetic sample data</span><span class="ux-chip" data-tone="warning" id="fake" hidden>FAKE_AI mode</span>
+    <div class="demo" role="group" aria-label="Demo controls">
+      <span class="ux-label">Demo</span>
+      <button class="ux-button" id="advance">Advance day</button>
+      <button class="ux-button" id="play">Play scripted reply</button>
+      <button class="ux-button" id="reset">Reset</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"><div class="skel"></div></main>
+  <p class="muted" style="text-align:center;padding:0 0 24px;font-size:11.5px">Prototype for a hackathon, not a medical device. It flags, explains and escalates; clinicians decide.</p>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s), S = {view: 'care', pid: null, chat: {}, draft: null, meta: {}};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const STATUS = [['positive', '✓ Stable'], ['warning', '▲ Watch'], ['negative', '● Act now']];
+const MOOD = {calm: 'Calm', anxious: 'Anxious', low_mood: 'Low mood', hopeless: 'Hopeless', crisis: 'Crisis'};
+const chip = s => `<span class="ux-chip" data-tone="${STATUS[s][0]}">${STATUS[s][1]}</span>`;
+const nf = new Intl.NumberFormat('en-IN', {maximumFractionDigits: 2, signDisplay: 'exceptZero'});
+async function api(path, body) {
+  const r = await fetch('/api/' + path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3800); }
+async function busy(btn, fn) { btn.disabled = true; try { await fn(); } catch (e) { toast('⚠ ' + e.message); } finally { btn.disabled = false; } }
+
+/* Line chart in plain SVG: one value per day, axis from min to max with a zero line, a <title> per point. */
+function chart(title, pts, min, max, fmt) {
+  if (pts.length < 1) return `<div class="ux-card"><h2>${title}</h2><p class="muted" style="margin-top:8px">No check-ins yet.</p></div>`;
+  const W = 320, H = 130, L = 30, R = 10, T = 10, B = 22, days = pts.map(p => p.day), d0 = Math.min(...days), d1 = Math.max(d0 + 1, ...days);
+  const x = d => L + (d - d0) / (d1 - d0) * (W - L - R), y = v => T + (max - v) / (max - min) * (H - T - B);
+  const ticks = [max, (max + min) / 2, min].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ux-line${v === 0 ? '-2' : ''})"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${fmt(v)}</text>`).join('');
+  const line = pts.map(p => `${x(p.day)},${y(p.v)}`).join(' ');
+  const dots = pts.map(p => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="3.5" fill="var(--ux-accent)"><title>Day ${p.day}: ${fmt(p.v)}</title></circle><text x="${x(p.day)}" y="${H - 6}" text-anchor="middle">D${p.day}</text>`).join('');
+  const desc = `${title}: ` + pts.map(p => `day ${p.day} ${fmt(p.v)}`).join(', ');
+  return `<figure class="ux-card"><h2>${title}</h2><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}" style="width:100%;margin-top:8px">${ticks}<polyline points="${line}" fill="none" stroke="var(--ux-accent)" stroke-width="2"/>${dots}</svg></figure>`;
+}
+
+async function care() {
+  const ps = await api('patients'); S.pid ??= ps[0]?.id;
+  const n = [0, 1, 2].map(s => ps.filter(p => p.status === s).length);
+  const rows = ps.map(p => `<tr class="pick" tabindex="0" data-pid="${p.id}" aria-selected="${p.id === S.pid}">
+    <td>${chip(p.status)}</td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.surgery)}</div></td><td class="num">${p.day}</td>
+    <td class="hide-sm">${p.last_mood ? esc(MOOD[p.last_mood]) : '<span class="muted">n/a</span>'}</td>
+    <td>${p.open.length ? esc(p.open[0].msg) + (p.open.length > 1 ? ` <span class="muted">+${p.open.length - 1}</span>` : '') : '<span class="muted">Nothing open</span>'}</td></tr>`).join('');
+  $('#app').innerHTML = `<div><h1>Who needs attention first?</h1><p class="sub">Patients at home after surgery, worst unreviewed status first. Every flag shows the rule and the patient's own words.</p></div>
+  <section class="kpis" aria-label="Summary">
+    <div class="ux-card kpi"><span class="ux-label">Monitored</span><span class="ux-num" data-total-of="pts">${ps.length}</span><p>patients at home</p></div>
+    <div class="ux-card kpi"><span class="ux-label">Act now</span><span class="ux-num" data-part-of="pts" style="color:var(--ux-negative)">${n[2]}</span><p>● call today</p></div>
+    <div class="ux-card kpi"><span class="ux-label">Watch</span><span class="ux-num" data-part-of="pts" style="color:var(--ux-warning)">${n[1]}</span><p>▲ review flags</p></div>
+    <div class="ux-card kpi"><span class="ux-label">Stable</span><span class="ux-num" data-part-of="pts" style="color:var(--ux-positive)">${n[0]}</span><p>✓ no open flags</p></div>
+  </section>
+  <section class="split"><div class="ux-card"><h2 style="margin-bottom:10px">Queue</h2><div class="wrap"><table>
+    <thead><tr><th class="ux-label">Status</th><th class="ux-label">Patient</th><th class="ux-label num">Day</th><th class="ux-label hide-sm">Mood</th><th class="ux-label">Top reason</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div><div id="detail" class="stack"><div class="skel"></div></div></section>`;
+  document.querySelectorAll('tr.pick').forEach(tr => {
+    const go = () => { S.pid = +tr.dataset.pid; care(); };
+    tr.onclick = go; tr.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go());
+  });
+  if (S.pid) detail(S.pid);
+}
+
+async function detail(pid) {
+  const p = await api('patients/' + pid), H = p.history.filter(h => h.emotion), byDay = {};
+  H.forEach(h => byDay[h.day] = h);                                  // latest check-in per day
+  const days = Object.values(byDay);
+  const open = p.history.filter(h => !h.ack && h.hits.length).reverse();
+  const reasons = open.map(h => `<li>${chip(h.status)}<div><b>Day ${h.day}</b> ${h.reply ? `· <q>${esc(h.reply)}</q>` : '<span class="muted">· no reply</span>'}
+      <ul>${h.hits.map(x => `<li style="display:block;border:0;padding:4px 0 0"><span class="code">${esc(x.id)}</span> ${esc(x.msg)}${x.quote ? ` · <q>${esc(x.quote)}</q>` : ''}</li>`).join('')}</ul>
+      ${h.emotion ? `<div class="muted" style="margin-top:4px">Emotion vector: ${esc(MOOD[h.emotion.top])}, valence ${nf.format(h.emotion.valence)}${h.emotion.nearest ? ` · closest anchor <q>${esc(h.emotion.nearest)}</q>` : ''}${h.emotion.first_reading && h.checkin ? ` · disagreed with Gemini (${esc(MOOD[h.emotion.first_reading])}), so Gemini re-read it: <b>${esc(MOOD[h.checkin.mood])}</b>` : ''}</div>` : ''}
+      <form class="review" data-cid="${h.id}"><label class="ux-label" style="align-self:center" for="s${h.id}">Set</label>
+        <select class="ux-input" id="s${h.id}" name="status">${STATUS.map((s, i) => `<option value="${i}" ${i === h.status ? 'selected' : ''}>${s[1]}</option>`).join('')}</select>
+        <input class="ux-input" name="note" placeholder="Note, e.g. called patient" aria-label="Review note"><button class="ux-button" data-variant="primary">Mark reviewed</button></form></div></li>`).join('');
+  $('#detail').innerHTML = `<div class="ux-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="font-size:16px">${esc(p.name)}, ${p.age}</h2>
+      <p class="sub">${esc(p.surgery)} · ${esc(p.conditions || 'no other conditions')} · Day ${p.day} at home</p></div>${chip(p.status)}</div>
+      ${p.checked_in_today ? '' : `<p class="muted" style="margin-top:8px">No check-in yet for day ${p.day}.</p>`}</div>
+    <div class="ux-card"><h2>Open flags</h2>${open.length ? `<ul class="reasons" style="margin-top:6px">${reasons}</ul>` : '<p class="muted" style="margin-top:8px">Nothing to review.</p>'}</div>
+    <div class="charts">${chart('Mood valence (emotion vector)', days.map(h => ({day: h.day, v: h.emotion.valence})), -1, 1, v => nf.format(v))}
+      ${chart('Pain (0–10)', days.filter(h => h.checkin?.pain != null).map(h => ({day: h.day, v: h.checkin.pain})), 0, 10, v => String(v))}</div>`;
+  document.querySelectorAll('form.review').forEach(f => f.onsubmit = e => {
+    e.preventDefault();
+    busy(f.querySelector('button'), async () => { await api(`checkins/${f.dataset.cid}/review`, {status: +f.status.value, note: f.note.value}); toast('Reviewed'); care(); });
+  });
+}
+
+async function patientView() {
+  const ps = await api('patients'); S.pid ??= ps[0]?.id;
+  const p = await api('patients/' + S.pid), chat = S.chat[p.id] ??= [];
+  $('#app').innerHTML = `<div><h1>Patient view</h1><p class="sub">What the patient sees: today's plan in their language and a daily check-in they answer in their own words.</p></div>
+  <label style="display:grid;gap:5px;max-width:460px;width:100%;justify-self:center"><span class="ux-label">Patient</span><select class="ux-input" id="who">${ps.map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}, day ${x.day}</option>`).join('')}</select></label>
+  <section class="ux-card phone stack"><div><span class="ux-label">Day ${p.day} · today's plan</span>
+    <ul class="tasks" style="margin-top:6px">${p.today.map(t => `<li><span>${esc(t.text_local)}</span><span class="muted" style="white-space:nowrap">${esc(t.times)}</span></li>`).join('')}</ul></div>
+    <div class="chat" id="chat"><div class="bubble bot">${esc(p.ask)}</div>${chat.map(m => `<div class="bubble ${m.me ? 'me' : 'bot'}">${esc(m.text)}</div>`).join('')}</div>
+    <form id="send" class="stack" style="gap:8px"><label class="ux-label" for="reply">Your reply</label><textarea id="reply" class="ux-input" rows="3" placeholder="Type in any language…" required></textarea>
+    <button class="ux-button" data-variant="primary">Send check-in</button></form></section>`;
+  $('#chat').scrollTop = 1e9;
+  $('#who').onchange = e => { S.pid = +e.target.value; render(); };
+  $('#send').onsubmit = e => { e.preventDefault(); busy(e.submitter, async () => {
+    const reply = $('#reply').value, r = await api(`patients/${p.id}/checkin`, {reply});
+    chat.push({me: 1, text: reply}, {text: r.message}); toast(`Status: ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
+  }); };
+}
+
+function newPatient() {
+  const d = S.draft;
+  $('#app').innerHTML = `<div><h1>New patient</h1><p class="sub">Paste the discharge summary. Gemini turns it into a day-by-day plan; a clinician edits and approves it before the patient sees it.</p></div>
+  <form id="np" class="ux-card form">
+    <label><span class="ux-label">Name</span><input class="ux-input" name="name" required value="${esc(d?.f.name ?? '')}"></label>
+    <label><span class="ux-label">Age</span><input class="ux-input" name="age" type="number" min="1" max="120" required value="${esc(d?.f.age ?? '')}"></label>
+    <label><span class="ux-label">Surgery</span><input class="ux-input" name="surgery" required value="${esc(d?.f.surgery ?? '')}"></label>
+    <label><span class="ux-label">Conditions</span><input class="ux-input" name="conditions" value="${esc(d?.f.conditions ?? '')}"></label>
+    <label><span class="ux-label">Language</span><select class="ux-input" name="lang">${[['hi', 'Hindi'], ['te', 'Telugu'], ['en', 'English']].map(([v, l]) => `<option value="${v}" ${d?.f.lang === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="full"><span class="ux-label">Discharge summary</span><textarea class="ux-input" name="discharge" rows="8" required>${esc(d?.f.discharge ?? '')}</textarea></label>
+    <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="ux-button" type="button" id="sample">Use sample discharge</button><button class="ux-button" data-variant="primary" id="gen">Generate plan with Gemini</button></div>
+  </form>
+  ${d ? `<section class="ux-card stack"><h2>Review the plan</h2>
+    ${[...d.plan.possible_conflicts.map(c => ['Possible clash', c]), ...d.plan.unclear.map(c => ['Unclear', c])].map(([k, v]) => `<p class="warn"><b>${k}:</b> ${esc(v)}</p>`).join('')}
+    <p><span class="ux-label">Red flags</span> ${d.plan.red_flags.map(r => `<span class="ux-chip" data-tone="negative">${esc(r)}</span>`).join(' ')}</p>
+    <div class="wrap"><table id="tasks"><thead><tr>${['Kind', 'Task (English)', 'Task (patient language)', 'From', 'To', 'Times'].map(h => `<th class="ux-label">${h}</th>`).join('')}</tr></thead>
+    <tbody>${d.plan.tasks.map((t, i) => `<tr>${['kind', 'text_en', 'text_local', 'start_day', 'end_day', 'times'].map(k => `<td><input class="ux-input" aria-label="${k} ${i + 1}" data-i="${i}" data-k="${k}" value="${esc(t[k])}" ${k === 'kind' ? 'readonly' : ''} ${k.endsWith('day') ? 'type="number" style="width:70px"' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div><button class="ux-button" data-variant="primary" id="approve">Approve and start monitoring</button></div></section>` : ''}`;
+  const f = $('#np'), fields = () => Object.fromEntries(new FormData(f));
+  $('#sample').onclick = () => { f.name.value = 'Ravi Kumar (copy)'; f.age.value = 58; f.surgery.value = 'Right total knee replacement'; f.conditions.value = 'Type 2 diabetes, hypertension'; f.discharge.value = S.meta.sample_discharge; };
+  f.onsubmit = e => { e.preventDefault(); busy($('#gen'), async () => { const v = fields(); S.draft = {f: v, plan: await api('plan', {discharge: v.discharge, lang: v.lang})}; newPatient(); }); };
+  $('#approve')?.addEventListener('click', e => busy(e.target, async () => {
+    document.querySelectorAll('#tasks input').forEach(i => d.plan.tasks[i.dataset.i][i.dataset.k] = i.type === 'number' ? +i.value : i.value);
+    const {id} = await api('patients', {...d.f, age: +d.f.age, plan: d.plan}); S.draft = null; S.pid = id; S.view = 'care'; toast('Plan approved, monitoring started'); render();
+  }));
+}
+
+function render() {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.view === S.view ? 'page' : 'false'));
+  ({care, patient: patientView, new: newPatient})[S.view]().catch(e => $('#app').innerHTML = `<div class="ux-card"><h1>Something went wrong</h1><p class="sub" style="margin-top:6px">${esc(e.message)}</p><button class="ux-button" style="margin-top:10px" onclick="render()">Try again</button></div>`);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { S.view = b.dataset.view; render(); });
+$('#advance').onclick = e => busy(e.target, async () => { await api('demo/advance', {}); toast('Advanced one day: missed check-ins flagged'); render(); });
+$('#play').onclick = e => busy(e.target, async () => {
+  const pid = S.pid ?? (await api('patients'))[0].id, r = await api('demo/play/' + pid, {});
+  (S.chat[pid] ??= []).push({me: 1, text: r.reply}, {text: r.message}); toast(`Scripted reply → ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
+});
+$('#reset').onclick = e => busy(e.target, async () => { await api('demo/reset', {}); Object.assign(S, {pid: null, chat: {}, draft: null}); toast('Demo reset'); render(); });
+api('meta').then(m => { S.meta = m; $('#fake').hidden = !m.fake_ai; }).finally(render);
+</script>
+</body>
+</html>
