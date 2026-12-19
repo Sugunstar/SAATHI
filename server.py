@@ -4,11 +4,12 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from recoverai import ai, db, pipeline
 from recoverai.config import MSG
+from recoverai.config import EMOTIONS, EMBED_MODEL, MODELS, PROVIDER
 from recoverai.emotion import EmotionEngine
 from recoverai.models import CarePlan, Status
 
 app = FastAPI(title="RecoverAI")
-engine = EmotionEngine.load(ai.embed, "data/emotions.npz")
+engine = EmotionEngine.load(ai.embed, EMOTIONS, EMBED_MODEL)   # the active provider's own emotion table
 TEMPLATE = json.load(open("data/fake_checkin.json"))            # full Checkin shape, reused for seeded history
 
 
@@ -22,7 +23,7 @@ def seed():                                                     # no API calls a
         db.q("UPDATE patients SET day=? WHERE id=?", p["day"], pid)
         for c in p["checkins"]:
             db.q("INSERT INTO checkins(pid,day,reply,checkin,emotion,status,hits) VALUES(?,?,?,?,?,?,?)", pid, c["day"], c["reply"],
-                 json.dumps(TEMPLATE | {"english": c["reply"], "pain": c["pain"], "support_line": ""}),
+                 json.dumps(TEMPLATE | {"english": c["reply"], "pain": c["pain"], "mood": c["top"], "support_line": ""}),
                  json.dumps({"top": c["top"], "valence": c["valence"], "scores": {}, "nearest": ""}), c["status"], json.dumps(c["hits"]))
 seed()
 
@@ -31,7 +32,8 @@ def summary(p):
     rows = db.history(p["id"], all_rows=True)
     last = next((r for r in reversed(rows) if r["emotion"]), None)
     return p | {"plan": None, "open": sorted([h | {"day": r["day"]} for r in rows if not r["ack"] for h in r["hits"]], key=lambda h: (-h["level"], -h["day"])),  # worst, newest first
-                "last_mood": last and (last["checkin"] or {}).get("mood", last["emotion"]["top"]),   # Gemini's final mood; vectors if Gemini failed "last_valence": last and last["emotion"]["valence"],
+                "last_mood": last and (last["checkin"] or {}).get("mood", last["emotion"]["top"]),   # Gemini's final mood; vectors if Gemini failed
+                "last_valence": last and last["emotion"]["valence"],
                 "checked_in_today": any(r["day"] == p["day"] and r["reply"] for r in rows)}
 
 
@@ -89,7 +91,7 @@ def reset(): db.q("DELETE FROM checkins"); db.q("DELETE FROM patients"); seed();
 
 
 @app.get("/api/meta")
-def meta(): return {"fake_ai": ai.FAKE, "sample_discharge": open("data/ravi_discharge.txt").read()}
+def meta(): return {"fake_ai": ai.FAKE, "provider": PROVIDER, "models": MODELS, "embed_model": EMBED_MODEL, "sample_discharge": open("data/ravi_discharge.txt").read()}
 
 
 @app.get("/")

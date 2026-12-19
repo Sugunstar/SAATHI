@@ -72,7 +72,7 @@ q{color:var(--ux-ink-2);font-style:italic} .code{font:500 11px var(--ux-font-mon
     <nav class="tabs" aria-label="Views">
       <button data-view="care">Care team</button><button data-view="patient">Patient view</button><button data-view="new">New patient</button>
     </nav>
-    <span class="ux-chip">Synthetic sample data</span><span class="ux-chip" data-tone="warning" id="fake" hidden>FAKE_AI mode</span>
+    <span class="ux-chip">Synthetic sample data</span><span class="ux-chip" data-tone="warning" id="fake" hidden>FAKE_AI mode</span><span class="ux-chip" id="prov"></span>
     <div class="demo" role="group" aria-label="Demo controls">
       <span class="ux-label">Demo</span>
       <button class="ux-button" id="advance">Advance day</button>
@@ -215,7 +215,8 @@ $('#play').onclick = e => busy(e.target, async () => {
   (S.chat[pid] ??= []).push({me: 1, text: r.reply}, {text: r.message}); toast(`Scripted reply → ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
 });
 $('#reset').onclick = e => busy(e.target, async () => { await api('demo/reset', {}); Object.assign(S, {pid: null, chat: {}, draft: null}); toast('Demo reset'); render(); });
-api('meta').then(m => { S.meta = m; $('#fake').hidden = !m.fake_ai; }).finally(render);
+api('meta').then(m => { S.meta = m; $('#fake').hidden = !m.fake_ai;
+  $('#prov').textContent = m.provider === 'nim' ? 'AI: NVIDIA NIM' : 'AI: Gemini'; $('#prov').title = `${m.models[0]} · ${m.embed_model}`; }).finally(render);
 </script>
 </body>
 </html>
