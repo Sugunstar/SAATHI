@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
 from pydantic import BaseModel
 from . import ai
-from .config import DRIFT, LOW_VALENCE
+from .config import DRIFT, LOW_VALENCE, EMOTIONS, EMBED_MODEL, MODELS, PROVIDER, TAG
 from .emotion import EmotionEngine
 
 class Mood(BaseModel): mood: Literal["calm", "anxious", "low_mood", "hopeless", "crisis"]
@@ -25,7 +25,8 @@ closest example: "{nearest}". It goes by word patterns, so negation, idioms and 
 """
 trend_line = lambda vals: "" if len(vals) < 3 else TREND.format(vals=", ".join(f"{v:+.2f}" for v in vals), base=(vals[0] + vals[1]) / 2)
 evidence = lambda e: EVIDENCE.format(top=e["top"], p=e["scores"][e["top"]], nearest=e["nearest"])
-RUNS, OUT, REPORT, MODEL = 2, "data/compare_results.json", "COMPARISON.md", os.getenv("COMPARE_MODEL", "gemini-3.5-flash-lite")
+RUNS, OUT, REPORT = 2, f"data/compare_results{TAG}.json", f"COMPARISON{TAG}.md"              # one report per provider
+MODEL = os.getenv("COMPARE_MODEL", MODELS[-1] if PROVIDER == "gemini" else MODELS[0])        # Gemini: lite (flash free tier = 20/day)
 
 @ai.cached                                                    # successes only are stored, so a rerun resumes
 def _ask(model, schema, prompt, text, run):                   # run = repeat number (each repeat is a real new call)
@@ -43,8 +44,8 @@ def collect():
     S = yaml.safe_load(open("data/compare_set.yaml"))
     items = S["items"] + [{"label": g["label"], "tag": "crosslang", "group": i, "text": t}
                           for i, g in enumerate(S["crosslang"]) for t in g["texts"]]
-    eng = EmotionEngine.load(ai.embed, "data/emotions.npz")
-    fresh = lambda ts: (v := np.array([ai._embed1.__wrapped__(t) for t in ts])) / np.linalg.norm(v, axis=1, keepdims=True)
+    eng = EmotionEngine.load(ai.embed, EMOTIONS, EMBED_MODEL)
+    fresh = lambda ts: (v := np.array([ai.embed_raw(t) for t in ts])) / np.linalg.norm(v, axis=1, keepdims=True)
     eng2 = EmotionEngine(fresh, eng.names, eng.C, eng.anchors, eng.A)           # same vectors, uncached embedding call
     for it in items:
         it["vec"] = eng.score(it["text"]); t = time.time()
@@ -65,7 +66,7 @@ def collect():
         for it, m in zip(items, ex.map(mood, [(it["text"], 0, ai.second_look_prompt(it["llm"][0])) for it in items])): it["reread"] = m
         trend = iter(ex.map(mood, [(d, 0, MOOD_P + trend_line(s["valence"][:k + 1])) for s in S["stories"] for k, d in enumerate(s["days"])]))
         for s in S["stories"]: s["llm_trend"] = [next(trend) for _ in s["days"]]
-    json.dump({"model": MODEL, "items": items, "stories": S["stories"]}, open(OUT, "w"), ensure_ascii=False, indent=1)
+    json.dump({"model": MODEL, "embed_model": EMBED_MODEL, "items": items, "stories": S["stories"]}, open(OUT, "w"), ensure_ascii=False, indent=1)
 
 neg = lambda l: l not in ("calm", None)
 pct = lambda a: f"{sum(a)}/{len(a)} ({sum(a) / len(a):.0%})" if a else "—"
@@ -133,7 +134,9 @@ def report(R):
     out += ["\n## 5. Speed\n", "| | Emotion vectors (1 embedding call) | Gemini classifier (1 generation call) |", "|---|---|---|",
             f"| Median seconds per reply | {st.median(vs):.1f} | {st.median(ls):.1f} |", f"| Slowest | {max(vs):.1f} | {max(ls):.1f} |",
             f"| Failed calls | 0 | {sum(l is None for i in I for l in i["llm"])} of {sum(len(i["llm"]) for i in I)} |"]
-    open(REPORT, "w").write("\n".join(out) + "\n"); print("\n".join(out))
+    txt = "\n".join(out) + "\n"
+    if PROVIDER != "gemini": txt = txt.replace("Gemini", "the LLM").replace("# the LLM", "# LLM") + f"\nProvider: {PROVIDER}, LLM `{MODEL}`, embeddings `{EMBED_MODEL}`.\n"
+    open(REPORT, "w").write(txt); print(txt)
 
 if __name__ == "__main__":
     if "--fresh" in sys.argv or not os.path.exists(OUT): collect()

@@ -3,11 +3,18 @@ from difflib import SequenceMatcher
 import numpy as np
 from google import genai
 from tenacity import retry, stop_after_attempt, wait_exponential
-from .config import MODELS, EMBED_MODEL, LANGS
+from .config import MODELS, EMBED_MODEL, LANGS, PROVIDER
 from .models import CarePlan, Checkin, Mood, CLAIMS
 
 FAKE = os.getenv("FAKE_AI") == "1"
-client = None if FAKE else genai.Client()                     # reads GEMINI_API_KEY
+
+def _client():
+    if FAKE: return None
+    if PROVIDER == "gemini": return genai.Client()            # reads GEMINI_API_KEY
+    from openai import OpenAI
+    if not os.getenv("NVIDIA_API_KEY"): raise RuntimeError("AI_PROVIDER=nim needs NVIDIA_API_KEY in .env")
+    return OpenAI(base_url="https://integrate.api.nvidia.com/v1", api_key=os.environ["NVIDIA_API_KEY"], timeout=60)
+client = _client()
 retry2 = retry(stop=stop_after_attempt(2), wait=wait_exponential(min=1, max=4), reraise=True)
 CACHE = sqlite3.connect(os.getenv("RECOVERAI_CACHE", "data/gemini_cache.db"), check_same_thread=False)
 CACHE.execute("CREATE TABLE IF NOT EXISTS c(k PRIMARY KEY, v)")
@@ -42,21 +49,43 @@ def second_look_prompt(mood, evidence=""): return SECOND_P.format(a=mood, eviden
 
 def second_look(reply, mood): return ask(Mood, second_look_prompt(mood), reply).mood   # vector evidence NOT shown: it misled Gemini
 
+def _nim(create, extras):                                    # optional NIM params: drop them if a model rejects them (400)
+    from openai import BadRequestError
+    for extra in extras:
+        try: return create(extra_body=extra)
+        except BadRequestError as e: err = e
+    raise err
+
+def _call_nim(model, schema, contents):                       # schema in the prompt + guided JSON when supported; pydantic validates
+    js = schema.model_json_schema()
+    msgs = [{"role": "system", "content": contents[0] + "\n\nReply with ONLY a JSON object matching this JSON schema:\n" + json.dumps(js)},
+            {"role": "user", "content": "\n\n".join(contents[1:])}]
+    r = _nim(lambda **kw: client.chat.completions.create(model=model, messages=msgs, temperature=0.1, max_tokens=4096, **kw),
+             [{"nvext": {"guided_json": js}}, {}])
+    txt = (r.choices[0].message.content or "").split("</think>")[-1]                  # reasoning models: keep the answer only
+    return schema.model_validate_json(txt[txt.find("{"): txt.rfind("}") + 1]).model_dump_json()
+
 @retry2
 def _call(model, schema, contents):
+    if PROVIDER == "nim": return _call_nim(model, schema, contents)
     r = client.models.generate_content(model=model, contents=list(contents), config={
         "response_mime_type": "application/json", "response_schema": schema, "temperature": 0.1, "http_options": {"timeout": 60_000}}
         | ({} if "lite" in model else {"thinking_config": {"thinking_budget": 0}}))   # extraction needs no reasoning
     return schema.model_validate_json(r.text).model_dump_json()                         # validate before caching
 
-@cached
-def _generate(schema, *contents):                             # model fallback: each model has its own capacity
+def _fallback(schema, contents):                             # model fallback: each model has its own capacity
     for m in MODELS:
         try: return _call(m, schema, contents)
         except Exception as e: err = e
     raise err
 
-def ask(schema, *contents): return schema.model_validate_json(_generate(schema, *contents))
+@cached
+def _generate(schema, *contents): return _fallback(schema, contents)                 # Gemini: keys unchanged, demo cache stays valid
+@cached
+def _generate_nim(models, schema, *contents): return _fallback(schema, contents)     # NIM: own keys, per model list
+
+def ask(schema, *contents):
+    return schema.model_validate_json(_generate(schema, *contents) if PROVIDER == "gemini" else _generate_nim(MODELS, schema, *contents))
 
 def build_plan(discharge, lang):
     if FAKE: return CarePlan.model_validate_json(open("data/ravi_plan.json").read())
@@ -83,6 +112,16 @@ def _embed1(t):
     return client.models.embed_content(model=EMBED_MODEL, contents=f"task: classification | query: {t}",
                                        config={"output_dimensionality": 768}).embeddings[0].values
 
+@cached
+@retry2
+def _embed_nim(model, t):                                     # NVIDIA retriever models want input_type; others may reject it
+    return _nim(lambda **kw: client.embeddings.create(model=model, input=[t], encoding_format="float", **kw),
+                [{"input_type": "query", "truncate": "END"}, {}]).data[0].embedding
+
+def embed_raw(t):                                             # uncached call (comparison script: timing, repeatability)
+    return _embed1.__wrapped__(t) if PROVIDER == "gemini" else _embed_nim.__wrapped__(EMBED_MODEL, t)
+
 def embed(texts):                                             # embedding-2: no task_type; a list → ONE vector, so loop
-    v = np.random.rand(len(texts), 768) if FAKE else np.array([_embed1(t) for t in texts])
+    one = _embed1 if PROVIDER == "gemini" else (lambda t: _embed_nim(EMBED_MODEL, t))
+    v = np.random.rand(len(texts), 768) if FAKE else np.array([one(t) for t in texts])
     return v / np.linalg.norm(v, axis=1, keepdims=True)

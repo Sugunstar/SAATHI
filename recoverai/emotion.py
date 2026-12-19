@@ -14,11 +14,15 @@ class EmotionEngine:
         C = np.stack([A[labels == k].mean(0) for k in anchors])
         return cls(embed, anchors, C / np.linalg.norm(C, axis=1, keepdims=True), texts, A)
 
-    def save(self, path): np.savez(path, names=self.names, C=self.C, anchors=self.anchors, A=self.A)
+    def save(self, path, model=""): np.savez(path, names=self.names, C=self.C, anchors=self.anchors, A=self.A, model=model)
 
     @classmethod
-    def load(cls, embed, path):
-        z = np.load(path); return cls(embed, z["names"].tolist(), z["C"], z["anchors"].tolist(), z["A"])
+    def load(cls, embed, path, model=None):                   # model given → refuse a table built by another embedding model
+        try: z = np.load(path)
+        except FileNotFoundError: raise FileNotFoundError(f"{path} missing: run  python -m recoverai.emotion build") from None
+        if model and str(z.get("model", "")) != model:
+            raise ValueError(f"{path} was built with '{z.get('model', 'unknown')}', not '{model}': run  python -m recoverai.emotion build")
+        return cls(embed, z["names"].tolist(), z["C"], z["anchors"].tolist(), z["A"])
 
     def score(self, text: str, tau: float = 0.05) -> dict:
         v = self.embed([text])[0]
@@ -34,10 +38,11 @@ class EmotionEngine:
 if __name__ == "__main__":                                    # python -m recoverai.emotion build|eval
     import sys, csv, yaml
     from .ai import embed
+    from .config import EMOTIONS, EMBED_MODEL
     if sys.argv[1] == "build":
-        EmotionEngine.build(embed, yaml.safe_load(open("data/anchors.yaml"))).save("data/emotions.npz")
+        EmotionEngine.build(embed, yaml.safe_load(open("data/anchors.yaml"))).save(EMOTIONS, EMBED_MODEL); print("built", EMOTIONS, EMBED_MODEL)
     else:
-        e, rows = EmotionEngine.load(embed, "data/emotions.npz"), list(csv.DictReader(open("data/emotion_eval.csv")))
+        e, rows = EmotionEngine.load(embed, EMOTIONS, EMBED_MODEL), list(csv.DictReader(open("data/emotion_eval.csv")))
         hits = [({"crisis": "hopeless"}.get(t := e.score(r["text"])["top"], t) == r["label"], r["text"], t) for r in rows]
         [print("MISS", txt, "->", t) for ok, txt, t in hits if not ok]
         print(f"accuracy {sum(h[0] for h in hits) / len(hits):.0%} on {len(rows)}")

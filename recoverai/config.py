@@ -1,9 +1,17 @@
+import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")   # tried in order on failure
-EMBED_MODEL = "gemini-embedding-2"                                         # fallback: gemini-embedding-001
+PROVIDER = os.getenv("AI_PROVIDER", "gemini").lower()                      # gemini | nim: switch to test the app on either
+if PROVIDER == "nim":                                                       # NVIDIA NIM (OpenAI-style API), needs NVIDIA_API_KEY
+    MODELS = tuple(os.getenv("NIM_MODELS", "qwen/qwen4-35b-a3b,google/gemma-3-12b-it").split(","))
+    EMBED_MODEL = os.getenv("NIM_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+else:
+    MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")   # tried in order on failure
+    EMBED_MODEL = "gemini-embedding-2"
+TAG = "" if PROVIDER == "gemini" else f"_{PROVIDER}"                       # per-provider files never mix
+EMOTIONS = f"data/emotions{TAG}.npz"                                        # an emotion table only works with its own embedding model
 LANGS = {"en": "English", "hi": "Hindi", "te": "Telugu"}
 FEVER_C, SUGAR_MGDL, PAIN_HIGH, DRIFT, LOW_VALENCE = 38.0, 250, 7, -0.4, -0.5
 CRISIS_WORDS = ["want to die", "kill myself", "end my life", "suicide", "no reason to live",
