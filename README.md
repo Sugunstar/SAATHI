@@ -46,6 +46,27 @@ cp .env.example .env            # then put your key in GEMINI_API_KEY=
 
 Without a key, run with `FAKE_AI=1`. The app then uses canned analysis and random embeddings, so the UI and the rules still work.
 
+## Switch provider: Gemini or NVIDIA NIM
+
+Everything that calls AI (replies, plans, second look and the emotion embeddings) follows one setting. Put the key and the switch in `.env`:
+
+```bash
+AI_PROVIDER=nim                 # default: gemini
+NVIDIA_API_KEY=nvapi-...        # from build.nvidia.com
+```
+
+Each provider has its own emotion table, cache entries and comparison report, so results never mix. An emotion table only works with the embedding model that built it, and the app refuses a mismatched one. Build NIM's table once, then test it:
+
+```bash
+AI_PROVIDER=nim .venv/bin/python -m recoverai.emotion build      # → data/emotions_nim.npz
+AI_PROVIDER=nim .venv/bin/python -m recoverai.emotion eval
+AI_PROVIDER=nim .venv/bin/python -m recoverai.compare --fresh    # → COMPARISON_nim.md
+AI_PROVIDER=nim .venv/bin/python -m pytest -q tests/test_live.py
+AI_PROVIDER=nim .venv/bin/uvicorn server:app --port 8765         # header shows "AI: NVIDIA NIM"
+```
+
+Models default to `qwen/qwen4-35b-a3b` (then `google/gemma-3-12b-it`) and `nvidia/nemotron-3.5-embed-1b`; override them with `NIM_MODELS` and `NIM_EMBED_MODEL`.
+
 ## Tests
 
 ```bash
