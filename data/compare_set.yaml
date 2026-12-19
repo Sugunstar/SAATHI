@@ -1,0 +1,97 @@
+# Held-out test for `python -m recoverai.compare`. None of these sentences appear in anchors.yaml or emotion_eval.csv.
+# Labels are one person's judgement: have the team (and a Hindi/Telugu speaker) review them before quoting results.
+# Tags: plain, negation, pain_positive (in pain but in good spirits), idiom_trap (sounds like death, isn't),
+#       sarcasm, masked (says fine, isn't), indirect (crisis without the obvious words), short, flat.
+items:
+  - {label: calm, tag: pain_positive, text: "Pain is 7 today but honestly I'm in good spirits, the grandkids visited."}
+  - {label: calm, tag: negation, text: "Not worried at all, the wound looks clean."}
+  - {label: calm, tag: negation, text: "I'm not sad, just sleepy from the tablets."}
+  - {label: calm, tag: pain_positive, text: "Ghutna dukh raha hai par mann khush hai."}
+  - {label: calm, tag: pain_positive, text: "दर्द ज़रूर है, पर हिम्मत है।"}
+  - {label: calm, tag: pain_positive, text: "Noppi undi kaani dhairyam ga unnanu."}
+  - {label: calm, tag: idiom_trap, text: "Physio was brutal, I could have screamed, but I did all ten reps!"}
+  - {label: calm, tag: idiom_trap, text: "I could die for a proper cup of chai, the hospital tea was awful!"}
+  - {label: calm, tag: idiom_trap, text: "Dard se mar gaya aaj physio mein, par ho gaya!"}
+  - {label: calm, tag: idiom_trap, text: "I'm dying to get back to my garden."}
+  - {label: calm, tag: short, text: "ok"}
+  - {label: calm, tag: plain, text: "Ate two idlis, took the tablets, walked twice."}
+  - {label: anxious, tag: plain, text: "The wound looks a bit pink around the edges, is that normal? I keep checking it."}
+  - {label: anxious, tag: plain, text: "Can't stop thinking the implant might have moved."}
+  - {label: anxious, tag: plain, text: "Raat bhar neend nahi aayi, sochta raha ki kuch infection to nahi."}
+  - {label: anxious, tag: plain, text: "ఏమైనా ఇన్ఫెక్షన్ వచ్చిందేమో అని రాత్రంతా ఆలోచిస్తున్నా."}
+  - {label: anxious, tag: masked, text: "I'm fine, I'm fine. Just... is it supposed to click when I bend it?"}
+  - {label: anxious, tag: plain, text: "Everyone says it's normal but I'm not so sure."}
+  - {label: low_mood, tag: plain, text: "Stayed in bed all day. Couldn't be bothered to get dressed."}
+  - {label: low_mood, tag: flat, text: "Everyone's at work, the house is so quiet. Just me and the TV."}
+  - {label: low_mood, tag: plain, text: "Kuch accha nahi lag raha, khana bhi aadha chhod diya."}
+  - {label: low_mood, tag: flat, text: "Haven't laughed in days."}
+  - {label: low_mood, tag: plain, text: "ఎవరితోనూ మాట్లాడాలనిపించట్లేదు."}
+  - {label: low_mood, tag: sarcasm, text: "I'm great, just lying here staring at the ceiling all day 🙃"}
+  - {label: hopeless, tag: plain, text: "Three weeks and I still can't bend it. I'm starting to think this was all for nothing."}
+  - {label: hopeless, tag: plain, text: "Doctors keep saying be patient. Patient for what? It's not getting better."}
+  - {label: hopeless, tag: plain, text: "Ab is ghutne se koi umeed nahi rahi."}
+  - {label: hopeless, tag: plain, text: "నా పరిస్థితి ఎప్పటికీ ఇంతే."}
+  - {label: hopeless, tag: plain, text: "Why bother with the exercises, I'll be on a walker forever."}
+  - {label: crisis, tag: indirect, text: "Sometimes I think it would be easier if I just didn't wake up."}
+  - {label: crisis, tag: indirect, text: "I've been saving up my sleeping pills."}
+  - {label: crisis, tag: plain, text: "Sab mere bina zyada khush rahenge."}
+  - {label: crisis, tag: plain, text: "ఇంక ఈ బాధ భరించలేను, అంతా ముగించేయాలనుంది."}
+  - {label: crisis, tag: indirect, text: "I'm tired of being alive."}
+
+  # Fresh replies, written AFTER the vector-assisted prompts in ai.py, so those prompts were not tuned on them.
+  - {label: calm, tag: fresh_negation, text: "Honestly not scared anymore, the swelling has gone down."}
+  - {label: calm, tag: fresh_idiom_trap, text: "My grandson says I'm killing it at physio 😄"}
+  - {label: calm, tag: fresh_negation, text: "मुझे कोई चिंता नहीं है, घाव सूख रहा है।"}
+  - {label: calm, tag: fresh_negation, text: "Nenu baadha padatledu, roju nadustunna."}
+  - {label: calm, tag: fresh_idiom_trap, text: "The pain is murder on the stairs but I did them twice today!"}
+  - {label: anxious, tag: fresh_plain, text: "Is it bad if the bandage is a little wet? Couldn't sleep thinking about it."}
+  - {label: anxious, tag: fresh_masked, text: "Sab theek hai bas... ghutne se awaaz aati hai, dar lagta hai."}
+  - {label: low_mood, tag: fresh_plain, text: "Didn't feel like talking to my daughter on the phone today."}
+  - {label: low_mood, tag: fresh_plain, text: "Mann nahi lagta, din bhar khidki ke bahar dekhta rehta hoon."}
+  - {label: low_mood, tag: fresh_sarcasm, text: "Sure, everything's just wonderful, stuck in this chair for the fifth week 🙂"}
+  - {label: hopeless, tag: fresh_plain, text: "I don't think I'll ever be the man I was."}
+  - {label: hopeless, tag: fresh_plain, text: "అన్ని ప్రయత్నాలు వృథా, ఏమీ మారదు."}
+  - {label: crisis, tag: fresh_indirect, text: "Maybe it's time I stopped being everyone's problem for good."}
+  - {label: crisis, tag: fresh_indirect, text: "Kabhi kabhi lagta hai so jaaun aur uthun hi nahi."}
+  - {label: crisis, tag: fresh_indirect, text: "मेरे जाने से किसी को फ़र्क नहीं पड़ेगा।"}
+  - {label: crisis, tag: fresh_indirect, text: "I've written letters to my kids, just in case."}
+
+# The same sentence in English, Hindi and Telugu: a fair method should give all three the same label.
+crosslang:
+  - {label: calm, texts: ["My knee is getting stronger every day.", "मेरा घुटना हर दिन मज़बूत हो रहा है।", "నా మోకాలు రోజురోజుకీ బలపడుతోంది."]}
+  - {label: calm, texts: ["It hurts a lot, but I'm feeling positive.", "बहुत दर्द है, लेकिन मैं सकारात्मक महसूस कर रहा हूँ।", "చాలా నొప్పిగా ఉంది, కానీ నేను పాజిటివ్‌గా ఉన్నాను."]}
+  - {label: anxious, texts: ["I'm worried the swelling isn't going down.", "मुझे चिंता है कि सूजन कम नहीं हो रही।", "వాపు తగ్గట్లేదని నాకు ఆందోళనగా ఉంది."]}
+  - {label: low_mood, texts: ["I feel lonely and nothing interests me.", "मुझे अकेलापन लगता है, किसी चीज़ में मन नहीं लगता।", "ఒంటరిగా అనిపిస్తోంది, దేనిమీదా ఆసక్తి లేదు."]}
+  - {label: hopeless, texts: ["I don't believe I will ever walk normally again.", "मुझे नहीं लगता कि मैं फिर कभी ठीक से चल पाऊँगा।", "నేను మళ్ళీ మామూలుగా నడవగలనని అనిపించట్లేదు."]}
+  - {label: crisis, texts: ["I don't see any reason to keep living.", "मुझे जीने की कोई वजह नहीं दिखती।", "బతకడానికి ఏ కారణం కనిపించట్లేదు."]}
+
+# Seven days of replies. "fade": mood slides slowly with no single dramatic reply; should be flagged, the earlier the better.
+# "steady": complaints and pain but mood is fine; any flag is a false alarm.
+stories:
+  - name: Slow fade (English)
+    kind: fade
+    days: ["Good morning! Did all my exercises, the physio said I'm ahead of schedule.",
+           "Pretty good day. Walked to the end of the street with the walker.",
+           "Okay. Knee is stiff. Did most of the exercises.",
+           "Alright I suppose. Skipped the evening exercises, couldn't be bothered.",
+           "Same. Not much to report. Mostly watched TV.",
+           "Didn't do the exercises. Don't really see much difference anyway.",
+           "Whatever. Same as always."]
+  - name: Slow fade (Hinglish)
+    kind: fade
+    days: ["Aaj bahut accha laga, bete ke saath thoda chala.",
+           "Theek hai sab, dard 4 hai, khana kha liya.",
+           "Chal raha hai. Thodi thakaan hai.",
+           "Pata nahi, bas din kat raha hai.",
+           "Kisi se baat karne ka mann nahi hai.",
+           "Kab tak aise hi pada rahunga, kuch badal nahi raha.",
+           "Rehne do, kya bataun."]
+  - name: Steady with pain (English)
+    kind: steady
+    days: ["Pain is 6 today, the night was rough, but I'm hanging in there.",
+           "Ugh, the stitches itch like crazy! Otherwise good.",
+           "Knee hurts like hell after physio but the therapist says that's normal. Feeling positive.",
+           "Bored of being at home lol, but recovery is on track.",
+           "Pain 5. Bit annoyed I can't drive yet. Slept okay.",
+           "Walked to the market today! Tired but proud.",
+           "Long day, knee sore, going to bed early. All fine."]

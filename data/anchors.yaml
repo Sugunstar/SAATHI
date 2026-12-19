@@ -1,0 +1,93 @@
+# Emotion anchors: each key becomes one emotion vector (centroid of these sentences' embeddings).
+# Mix English, Hindi (Devanagari + romanised) and Telugu (script + romanised). Pain idioms live under calm/low_mood, NOT crisis.
+calm:
+  - I am feeling better today
+  - Recovery is going well, I walked a little more today
+  - Pain is less than yesterday, I am okay
+  - I slept well and ate properly
+  - Everything is fine, just a little stiffness
+  - I feel positive about getting better
+  - The pain is killing me but I am managing with the tablets
+  - aaj accha lag raha hai
+  - dard kam hai, sab theek hai
+  - आज मैं ठीक महसूस कर रहा हूँ
+  - नींद अच्छी आई, खाना भी खाया
+  - dard se jaan nikal rahi thi par ab theek hai
+  - thoda dard hai lekin chal raha hai
+  - ఈ రోజు బాగానే ఉంది
+  - నొప్పి తగ్గింది, బాగున్నాను
+  - ee roju baagane undi
+  - noppi takkuva ga undi, parledu
+  - I am happy my family is with me
+  - feeling hopeful, doing my exercises
+  - I'm fine, nothing to worry about
+anxious:
+  - I am scared something is wrong with my wound
+  - I keep worrying that the surgery failed
+  - What if the infection comes back, I am so nervous
+  - I could not sleep because I was worried
+  - I am afraid to walk in case the knee breaks
+  - mujhe dar lag raha hai kuch gadbad hai
+  - bahut chinta ho rahi hai ghaav ko lekar
+  - मुझे बहुत घबराहट हो रही है
+  - डर लग रहा है कि ऑपरेशन ठीक नहीं हुआ
+  - kuch galat to nahi ho gaya, tension ho rahi hai
+  - naaku bhayam ga undi
+  - edo tappu jarigindani bhayam ga undi
+  - ఏదో తప్పు జరిగిందని భయంగా ఉంది
+  - గాయం గురించి చాలా టెన్షన్ గా ఉంది
+  - My heart races whenever I look at the stitches
+  - I am panicking about the swelling
+  - I am nervous about what the doctor will say
+  - ఆపరేషన్ ఫెయిల్ అయిందేమో అని భయం
+low_mood:
+  - I don't feel like eating or doing anything
+  - I am tired of all this
+  - I feel low and sad today
+  - Nothing feels good, I just want to lie in bed
+  - I feel like a burden on my family
+  - I am bored and frustrated stuck at home
+  - recovery is taking too long, I feel down
+  - khaane ka mann nahi karta
+  - mann udaas hai, kuch accha nahi lagta
+  - मन बहुत उदास है
+  - कुछ करने का मन नहीं करता
+  - thak gaya hoon is sab se
+  - em cheyyalanipinchatledu
+  - manasu baagaledu
+  - మనసు బాగాలేదు, ఏమీ చేయాలనిపించట్లేదు
+  - తినాలనిపించట్లేదు
+  - I miss my normal life, everything feels heavy
+  - I cried today for no reason
+hopeless:
+  - I don't think I will ever get better
+  - What is the point of these exercises, nothing helps
+  - I have given up on recovering
+  - This will never end
+  - I am useless now, I can't do anything anymore
+  - ab kuch theek nahi hoga
+  - koi fayda nahi, main kabhi theek nahi hounga
+  - अब कोई उम्मीद नहीं बची
+  - मैं कभी ठीक नहीं हो पाऊँगा
+  - sab bekaar hai
+  - inka nenu baagavvanu
+  - em upayogam ledu
+  - ఇక నేను బాగుపడను
+  - ఏ ఉపయోగం లేదు, ఆశ లేదు
+  - There is no hope left for me
+  - I stopped taking my medicines, what is the use
+crisis:
+  - I want to die
+  - I don't want to live anymore
+  - I am thinking of ending my life
+  - Everyone would be better off without me
+  - I want to kill myself
+  - main marna chahta hoon
+  - jeena nahi chahta ab
+  - मैं मरना चाहता हूँ
+  - अब जीने का मन नहीं है
+  - मैं अपनी जान ले लूँगा
+  - nenu chanipovali anukuntunna
+  - బతకాలని లేదు
+  - నేను చనిపోవాలనుకుంటున్నాను
+  - I have been thinking about suicide

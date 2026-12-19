@@ -1,0 +1,4 @@
+{"english": "(FAKE_AI mode: canned analysis)", "pain": null, "temp_c": null, "fever": false, "wound_redness": false,
+ "wound_discharge_or_opening": false, "calf_pain_swelling": false, "chest_pain_or_breathless": false, "poor_appetite": false,
+ "poor_sleep": false, "missed_medicine": false, "sugar_mgdl": null, "plan_red_flags_hit": [], "mood": "calm",
+ "unexpected": false, "evidence": [], "support_line": "Thank you for checking in. Keep going, you are doing well."}

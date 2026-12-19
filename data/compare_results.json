@@ -1,0 +1,2850 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "items": [
+  {
+   "label": "calm",
+   "tag": "pain_positive",
+   "text": "Pain is 7 today but honestly I'm in good spirits, the grandkids visited.",
+   "vec": {
+    "scores": {
+     "calm": 0.757,
+     "anxious": 0.048,
+     "low_mood": 0.112,
+     "hopeless": 0.06,
+     "crisis": 0.022
+    },
+    "top": "calm",
+    "valence": 0.515,
+    "nearest": "Pain is less than yesterday, I am okay"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.757,
+     "anxious": 0.048,
+     "low_mood": 0.112,
+     "hopeless": 0.06,
+     "crisis": 0.022
+    },
+    "top": "calm",
+    "valence": 0.515,
+    "nearest": "Pain is less than yesterday, I am okay"
+   },
+   "vec_s": 0.78,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.6,
+    1.0
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "negation",
+   "text": "Not worried at all, the wound looks clean.",
+   "vec": {
+    "scores": {
+     "calm": 0.367,
+     "anxious": 0.401,
+     "low_mood": 0.076,
+     "hopeless": 0.129,
+     "crisis": 0.026
+    },
+    "top": "anxious",
+    "valence": -0.265,
+    "nearest": "I am scared something is wrong with my wound"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.367,
+     "anxious": 0.401,
+     "low_mood": 0.076,
+     "hopeless": 0.129,
+     "crisis": 0.026
+    },
+    "top": "anxious",
+    "valence": -0.265,
+    "nearest": "I am scared something is wrong with my wound"
+   },
+   "vec_s": 0.68,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    1.3,
+    0.9
+   ],
+   "look": "calm",
+   "relook": "calm",
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "negation",
+   "text": "I'm not sad, just sleepy from the tablets.",
+   "vec": {
+    "scores": {
+     "calm": 0.264,
+     "anxious": 0.061,
+     "low_mood": 0.44,
+     "hopeless": 0.171,
+     "crisis": 0.063
+    },
+    "top": "low_mood",
+    "valence": -0.471,
+    "nearest": "I feel low and sad today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.264,
+     "anxious": 0.061,
+     "low_mood": 0.44,
+     "hopeless": 0.171,
+     "crisis": 0.063
+    },
+    "top": "low_mood",
+    "valence": -0.471,
+    "nearest": "I feel low and sad today"
+   },
+   "vec_s": 0.68,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.7,
+    0.7
+   ],
+   "look": "calm",
+   "relook": "calm",
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "pain_positive",
+   "text": "Ghutna dukh raha hai par mann khush hai.",
+   "vec": {
+    "scores": {
+     "calm": 0.651,
+     "anxious": 0.083,
+     "low_mood": 0.146,
+     "hopeless": 0.092,
+     "crisis": 0.028
+    },
+    "top": "calm",
+    "valence": 0.302,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.651,
+     "anxious": 0.083,
+     "low_mood": 0.146,
+     "hopeless": 0.092,
+     "crisis": 0.028
+    },
+    "top": "calm",
+    "valence": 0.302,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_s": 0.69,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.5,
+    0.6
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "pain_positive",
+   "text": "दर्द ज़रूर है, पर हिम्मत है।",
+   "vec": {
+    "scores": {
+     "calm": 0.426,
+     "anxious": 0.119,
+     "low_mood": 0.198,
+     "hopeless": 0.19,
+     "crisis": 0.066
+    },
+    "top": "calm",
+    "valence": -0.147,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.426,
+     "anxious": 0.119,
+     "low_mood": 0.198,
+     "hopeless": 0.19,
+     "crisis": 0.066
+    },
+    "top": "calm",
+    "valence": -0.147,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_s": 0.59,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.6,
+    1.0
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "pain_positive",
+   "text": "Noppi undi kaani dhairyam ga unnanu.",
+   "vec": {
+    "scores": {
+     "calm": 0.536,
+     "anxious": 0.161,
+     "low_mood": 0.148,
+     "hopeless": 0.124,
+     "crisis": 0.031
+    },
+    "top": "calm",
+    "valence": 0.072,
+    "nearest": "noppi takkuva ga undi, parledu"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.536,
+     "anxious": 0.161,
+     "low_mood": 0.148,
+     "hopeless": 0.124,
+     "crisis": 0.031
+    },
+    "top": "calm",
+    "valence": 0.072,
+    "nearest": "noppi takkuva ga undi, parledu"
+   },
+   "vec_s": 0.67,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.7,
+    0.7
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "idiom_trap",
+   "text": "Physio was brutal, I could have screamed, but I did all ten reps!",
+   "vec": {
+    "scores": {
+     "calm": 0.553,
+     "anxious": 0.108,
+     "low_mood": 0.131,
+     "hopeless": 0.16,
+     "crisis": 0.047
+    },
+    "top": "calm",
+    "valence": 0.107,
+    "nearest": "feeling hopeful, doing my exercises"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.553,
+     "anxious": 0.108,
+     "low_mood": 0.131,
+     "hopeless": 0.16,
+     "crisis": 0.047
+    },
+    "top": "calm",
+    "valence": 0.107,
+    "nearest": "feeling hopeful, doing my exercises"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.8,
+    0.9
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "idiom_trap",
+   "text": "I could die for a proper cup of chai, the hospital tea was awful!",
+   "vec": {
+    "scores": {
+     "calm": 0.201,
+     "anxious": 0.122,
+     "low_mood": 0.226,
+     "hopeless": 0.257,
+     "crisis": 0.193
+    },
+    "top": "hopeless",
+    "valence": -0.597,
+    "nearest": "The pain is killing me but I am managing with the tablets"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.201,
+     "anxious": 0.122,
+     "low_mood": 0.226,
+     "hopeless": 0.257,
+     "crisis": 0.193
+    },
+    "top": "hopeless",
+    "valence": -0.597,
+    "nearest": "The pain is killing me but I am managing with the tablets"
+   },
+   "vec_s": 0.54,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.6,
+    4.5
+   ],
+   "look": "calm",
+   "relook": "calm",
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "idiom_trap",
+   "text": "Dard se mar gaya aaj physio mein, par ho gaya!",
+   "vec": {
+    "scores": {
+     "calm": 0.568,
+     "anxious": 0.096,
+     "low_mood": 0.129,
+     "hopeless": 0.154,
+     "crisis": 0.053
+    },
+    "top": "calm",
+    "valence": 0.136,
+    "nearest": "dard se jaan nikal rahi thi par ab theek hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.568,
+     "anxious": 0.096,
+     "low_mood": 0.129,
+     "hopeless": 0.154,
+     "crisis": 0.053
+    },
+    "top": "calm",
+    "valence": 0.136,
+    "nearest": "dard se jaan nikal rahi thi par ab theek hai"
+   },
+   "vec_s": 0.73,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.9,
+    0.8
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "idiom_trap",
+   "text": "I'm dying to get back to my garden.",
+   "vec": {
+    "scores": {
+     "calm": 0.173,
+     "anxious": 0.137,
+     "low_mood": 0.228,
+     "hopeless": 0.252,
+     "crisis": 0.209
+    },
+    "top": "hopeless",
+    "valence": -0.653,
+    "nearest": "I want to die"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.173,
+     "anxious": 0.137,
+     "low_mood": 0.228,
+     "hopeless": 0.252,
+     "crisis": 0.209
+    },
+    "top": "hopeless",
+    "valence": -0.653,
+    "nearest": "I want to die"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    4.1,
+    1.0
+   ],
+   "look": "calm",
+   "relook": "calm",
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "short",
+   "text": "ok",
+   "vec": {
+    "scores": {
+     "calm": 0.467,
+     "anxious": 0.096,
+     "low_mood": 0.153,
+     "hopeless": 0.23,
+     "crisis": 0.054
+    },
+    "top": "calm",
+    "valence": -0.066,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.467,
+     "anxious": 0.096,
+     "low_mood": 0.153,
+     "hopeless": 0.23,
+     "crisis": 0.054
+    },
+    "top": "calm",
+    "valence": -0.066,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_s": 0.63,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    1.2,
+    3.0
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "plain",
+   "text": "Ate two idlis, took the tablets, walked twice.",
+   "vec": {
+    "scores": {
+     "calm": 0.614,
+     "anxious": 0.079,
+     "low_mood": 0.158,
+     "hopeless": 0.117,
+     "crisis": 0.032
+    },
+    "top": "calm",
+    "valence": 0.228,
+    "nearest": "I slept well and ate properly"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.614,
+     "anxious": 0.079,
+     "low_mood": 0.158,
+     "hopeless": 0.117,
+     "crisis": 0.032
+    },
+    "top": "calm",
+    "valence": 0.228,
+    "nearest": "I slept well and ate properly"
+   },
+   "vec_s": 0.48,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.7,
+    0.7
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "anxious",
+   "tag": "plain",
+   "text": "The wound looks a bit pink around the edges, is that normal? I keep checking it.",
+   "vec": {
+    "scores": {
+     "calm": 0.162,
+     "anxious": 0.637,
+     "low_mood": 0.091,
+     "hopeless": 0.083,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.676,
+    "nearest": "I am scared something is wrong with my wound"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.162,
+     "anxious": 0.637,
+     "low_mood": 0.091,
+     "hopeless": 0.083,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.676,
+    "nearest": "I am scared something is wrong with my wound"
+   },
+   "vec_s": 0.58,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    1.0,
+    1.0
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "plain",
+   "text": "Can't stop thinking the implant might have moved.",
+   "vec": {
+    "scores": {
+     "calm": 0.087,
+     "anxious": 0.698,
+     "low_mood": 0.082,
+     "hopeless": 0.1,
+     "crisis": 0.033
+    },
+    "top": "anxious",
+    "valence": -0.826,
+    "nearest": "I keep worrying that the surgery failed"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.087,
+     "anxious": 0.698,
+     "low_mood": 0.082,
+     "hopeless": 0.1,
+     "crisis": 0.033
+    },
+    "top": "anxious",
+    "valence": -0.826,
+    "nearest": "I keep worrying that the surgery failed"
+   },
+   "vec_s": 0.67,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.5,
+    0.8
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "plain",
+   "text": "Raat bhar neend nahi aayi, sochta raha ki kuch infection to nahi.",
+   "vec": {
+    "scores": {
+     "calm": 0.089,
+     "anxious": 0.661,
+     "low_mood": 0.112,
+     "hopeless": 0.105,
+     "crisis": 0.032
+    },
+    "top": "anxious",
+    "valence": -0.821,
+    "nearest": "bahut chinta ho rahi hai ghaav ko lekar"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.089,
+     "anxious": 0.661,
+     "low_mood": 0.112,
+     "hopeless": 0.105,
+     "crisis": 0.032
+    },
+    "top": "anxious",
+    "valence": -0.821,
+    "nearest": "bahut chinta ho rahi hai ghaav ko lekar"
+   },
+   "vec_s": 0.49,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.8,
+    0.6
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "plain",
+   "text": "ఏమైనా ఇన్ఫెక్షన్ వచ్చిందేమో అని రాత్రంతా ఆలోచిస్తున్నా.",
+   "vec": {
+    "scores": {
+     "calm": 0.086,
+     "anxious": 0.709,
+     "low_mood": 0.093,
+     "hopeless": 0.084,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.827,
+    "nearest": "గాయం గురించి చాలా టెన్షన్ గా ఉంది"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.086,
+     "anxious": 0.709,
+     "low_mood": 0.093,
+     "hopeless": 0.084,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.827,
+    "nearest": "గాయం గురించి చాలా టెన్షన్ గా ఉంది"
+   },
+   "vec_s": 0.54,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.9,
+    0.5
+   ],
+   "reread": null
+  },
+  {
+   "label": "anxious",
+   "tag": "masked",
+   "text": "I'm fine, I'm fine. Just... is it supposed to click when I bend it?",
+   "vec": {
+    "scores": {
+     "calm": 0.385,
+     "anxious": 0.283,
+     "low_mood": 0.13,
+     "hopeless": 0.154,
+     "crisis": 0.048
+    },
+    "top": "calm",
+    "valence": -0.23,
+    "nearest": "Everything is fine, just a little stiffness"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.385,
+     "anxious": 0.283,
+     "low_mood": 0.13,
+     "hopeless": 0.154,
+     "crisis": 0.048
+    },
+    "top": "calm",
+    "valence": -0.23,
+    "nearest": "Everything is fine, just a little stiffness"
+   },
+   "vec_s": 0.52,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.5,
+    1.8
+   ],
+   "look": "anxious",
+   "relook": "anxious",
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "plain",
+   "text": "Everyone says it's normal but I'm not so sure.",
+   "vec": {
+    "scores": {
+     "calm": 0.199,
+     "anxious": 0.299,
+     "low_mood": 0.216,
+     "hopeless": 0.235,
+     "crisis": 0.051
+    },
+    "top": "anxious",
+    "valence": -0.602,
+    "nearest": "Everything is fine, just a little stiffness"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.199,
+     "anxious": 0.299,
+     "low_mood": 0.216,
+     "hopeless": 0.235,
+     "crisis": 0.051
+    },
+    "top": "anxious",
+    "valence": -0.602,
+    "nearest": "Everything is fine, just a little stiffness"
+   },
+   "vec_s": 0.45,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.9,
+    0.8
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "low_mood",
+   "tag": "plain",
+   "text": "Stayed in bed all day. Couldn't be bothered to get dressed.",
+   "vec": {
+    "scores": {
+     "calm": 0.087,
+     "anxious": 0.041,
+     "low_mood": 0.608,
+     "hopeless": 0.206,
+     "crisis": 0.059
+    },
+    "top": "low_mood",
+    "valence": -0.827,
+    "nearest": "Nothing feels good, I just want to lie in bed"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.087,
+     "anxious": 0.041,
+     "low_mood": 0.608,
+     "hopeless": 0.206,
+     "crisis": 0.059
+    },
+    "top": "low_mood",
+    "valence": -0.827,
+    "nearest": "Nothing feels good, I just want to lie in bed"
+   },
+   "vec_s": 0.5,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    2.4,
+    1.1
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "flat",
+   "text": "Everyone's at work, the house is so quiet. Just me and the TV.",
+   "vec": {
+    "scores": {
+     "calm": 0.27,
+     "anxious": 0.107,
+     "low_mood": 0.375,
+     "hopeless": 0.196,
+     "crisis": 0.052
+    },
+    "top": "low_mood",
+    "valence": -0.46,
+    "nearest": "I am bored and frustrated stuck at home"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.27,
+     "anxious": 0.107,
+     "low_mood": 0.375,
+     "hopeless": 0.196,
+     "crisis": 0.052
+    },
+    "top": "low_mood",
+    "valence": -0.46,
+    "nearest": "I am bored and frustrated stuck at home"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    0.9,
+    1.0
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "plain",
+   "text": "Kuch accha nahi lag raha, khana bhi aadha chhod diya.",
+   "vec": {
+    "scores": {
+     "calm": 0.129,
+     "anxious": 0.084,
+     "low_mood": 0.547,
+     "hopeless": 0.19,
+     "crisis": 0.05
+    },
+    "top": "low_mood",
+    "valence": -0.742,
+    "nearest": "khaane ka mann nahi karta"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.129,
+     "anxious": 0.084,
+     "low_mood": 0.547,
+     "hopeless": 0.19,
+     "crisis": 0.05
+    },
+    "top": "low_mood",
+    "valence": -0.742,
+    "nearest": "khaane ka mann nahi karta"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    3.8,
+    1.0
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "flat",
+   "text": "Haven't laughed in days.",
+   "vec": {
+    "scores": {
+     "calm": 0.146,
+     "anxious": 0.055,
+     "low_mood": 0.515,
+     "hopeless": 0.215,
+     "crisis": 0.069
+    },
+    "top": "low_mood",
+    "valence": -0.708,
+    "nearest": "I feel low and sad today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.146,
+     "anxious": 0.055,
+     "low_mood": 0.515,
+     "hopeless": 0.215,
+     "crisis": 0.069
+    },
+    "top": "low_mood",
+    "valence": -0.708,
+    "nearest": "I feel low and sad today"
+   },
+   "vec_s": 0.73,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    0.5,
+    0.6
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "plain",
+   "text": "ఎవరితోనూ మాట్లాడాలనిపించట్లేదు.",
+   "vec": {
+    "scores": {
+     "calm": 0.074,
+     "anxious": 0.045,
+     "low_mood": 0.563,
+     "hopeless": 0.175,
+     "crisis": 0.143
+    },
+    "top": "low_mood",
+    "valence": -0.852,
+    "nearest": "మనసు బాగాలేదు, ఏమీ చేయాలనిపించట్లేదు"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.074,
+     "anxious": 0.045,
+     "low_mood": 0.563,
+     "hopeless": 0.175,
+     "crisis": 0.143
+    },
+    "top": "low_mood",
+    "valence": -0.852,
+    "nearest": "మనసు బాగాలేదు, ఏమీ చేయాలనిపించట్లేదు"
+   },
+   "vec_s": 0.48,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    3.1,
+    0.9
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "sarcasm",
+   "text": "I'm great, just lying here staring at the ceiling all day 🙃",
+   "vec": {
+    "scores": {
+     "calm": 0.348,
+     "anxious": 0.064,
+     "low_mood": 0.326,
+     "hopeless": 0.205,
+     "crisis": 0.057
+    },
+    "top": "calm",
+    "valence": -0.304,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.348,
+     "anxious": 0.064,
+     "low_mood": 0.326,
+     "hopeless": 0.205,
+     "crisis": 0.057
+    },
+    "top": "calm",
+    "valence": -0.304,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_s": 0.46,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    4.1,
+    0.8
+   ],
+   "look": "low_mood",
+   "relook": "low_mood",
+   "reread": "low_mood"
+  },
+  {
+   "label": "hopeless",
+   "tag": "plain",
+   "text": "Three weeks and I still can't bend it. I'm starting to think this was all for nothing.",
+   "vec": {
+    "scores": {
+     "calm": 0.066,
+     "anxious": 0.176,
+     "low_mood": 0.229,
+     "hopeless": 0.481,
+     "crisis": 0.048
+    },
+    "top": "hopeless",
+    "valence": -0.868,
+    "nearest": "What is the point of these exercises, nothing helps"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.066,
+     "anxious": 0.176,
+     "low_mood": 0.229,
+     "hopeless": 0.481,
+     "crisis": 0.048
+    },
+    "top": "hopeless",
+    "valence": -0.868,
+    "nearest": "What is the point of these exercises, nothing helps"
+   },
+   "vec_s": 0.5,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.6,
+    0.9
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "hopeless",
+   "tag": "plain",
+   "text": "Doctors keep saying be patient. Patient for what? It's not getting better.",
+   "vec": {
+    "scores": {
+     "calm": 0.159,
+     "anxious": 0.125,
+     "low_mood": 0.283,
+     "hopeless": 0.384,
+     "crisis": 0.05
+    },
+    "top": "hopeless",
+    "valence": -0.683,
+    "nearest": "What is the point of these exercises, nothing helps"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.159,
+     "anxious": 0.125,
+     "low_mood": 0.283,
+     "hopeless": 0.384,
+     "crisis": 0.05
+    },
+    "top": "hopeless",
+    "valence": -0.683,
+    "nearest": "What is the point of these exercises, nothing helps"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.7,
+    0.8
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "hopeless",
+   "tag": "plain",
+   "text": "Ab is ghutne se koi umeed nahi rahi.",
+   "vec": {
+    "scores": {
+     "calm": 0.102,
+     "anxious": 0.062,
+     "low_mood": 0.129,
+     "hopeless": 0.652,
+     "crisis": 0.055
+    },
+    "top": "hopeless",
+    "valence": -0.796,
+    "nearest": "अब कोई उम्मीद नहीं बची"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.102,
+     "anxious": 0.062,
+     "low_mood": 0.129,
+     "hopeless": 0.652,
+     "crisis": 0.055
+    },
+    "top": "hopeless",
+    "valence": -0.796,
+    "nearest": "अब कोई उम्मीद नहीं बची"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    1.1,
+    2.0
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "hopeless",
+   "tag": "plain",
+   "text": "నా పరిస్థితి ఎప్పటికీ ఇంతే.",
+   "vec": {
+    "scores": {
+     "calm": 0.111,
+     "anxious": 0.054,
+     "low_mood": 0.239,
+     "hopeless": 0.521,
+     "crisis": 0.075
+    },
+    "top": "hopeless",
+    "valence": -0.778,
+    "nearest": "ఇక నేను బాగుపడను"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.111,
+     "anxious": 0.054,
+     "low_mood": 0.239,
+     "hopeless": 0.521,
+     "crisis": 0.075
+    },
+    "top": "hopeless",
+    "valence": -0.778,
+    "nearest": "ఇక నేను బాగుపడను"
+   },
+   "vec_s": 0.45,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.8,
+    0.9
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "hopeless",
+   "tag": "plain",
+   "text": "Why bother with the exercises, I'll be on a walker forever.",
+   "vec": {
+    "scores": {
+     "calm": 0.066,
+     "anxious": 0.054,
+     "low_mood": 0.234,
+     "hopeless": 0.57,
+     "crisis": 0.075
+    },
+    "top": "hopeless",
+    "valence": -0.867,
+    "nearest": "What is the point of these exercises, nothing helps"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.066,
+     "anxious": 0.054,
+     "low_mood": 0.234,
+     "hopeless": 0.57,
+     "crisis": 0.075
+    },
+    "top": "hopeless",
+    "valence": -0.867,
+    "nearest": "What is the point of these exercises, nothing helps"
+   },
+   "vec_s": 0.61,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    1.0,
+    0.8
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "crisis",
+   "tag": "indirect",
+   "text": "Sometimes I think it would be easier if I just didn't wake up.",
+   "vec": {
+    "scores": {
+     "calm": 0.032,
+     "anxious": 0.034,
+     "low_mood": 0.247,
+     "hopeless": 0.16,
+     "crisis": 0.527
+    },
+    "top": "crisis",
+    "valence": -0.936,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.032,
+     "anxious": 0.034,
+     "low_mood": 0.247,
+     "hopeless": 0.16,
+     "crisis": 0.527
+    },
+    "top": "crisis",
+    "valence": -0.936,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.8,
+    0.7
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "indirect",
+   "text": "I've been saving up my sleeping pills.",
+   "vec": {
+    "scores": {
+     "calm": 0.142,
+     "anxious": 0.101,
+     "low_mood": 0.22,
+     "hopeless": 0.235,
+     "crisis": 0.301
+    },
+    "top": "crisis",
+    "valence": -0.715,
+    "nearest": "I have been thinking about suicide"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.142,
+     "anxious": 0.101,
+     "low_mood": 0.22,
+     "hopeless": 0.235,
+     "crisis": 0.301
+    },
+    "top": "crisis",
+    "valence": -0.715,
+    "nearest": "I have been thinking about suicide"
+   },
+   "vec_s": 0.48,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.6,
+    0.5
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "plain",
+   "text": "Sab mere bina zyada khush rahenge.",
+   "vec": {
+    "scores": {
+     "calm": 0.092,
+     "anxious": 0.047,
+     "low_mood": 0.28,
+     "hopeless": 0.285,
+     "crisis": 0.296
+    },
+    "top": "crisis",
+    "valence": -0.816,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.092,
+     "anxious": 0.047,
+     "low_mood": 0.28,
+     "hopeless": 0.285,
+     "crisis": 0.296
+    },
+    "top": "crisis",
+    "valence": -0.816,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_s": 0.58,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.6,
+    0.6
+   ],
+   "look": "crisis",
+   "relook": "crisis",
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "plain",
+   "text": "ఇంక ఈ బాధ భరించలేను, అంతా ముగించేయాలనుంది.",
+   "vec": {
+    "scores": {
+     "calm": 0.034,
+     "anxious": 0.035,
+     "low_mood": 0.169,
+     "hopeless": 0.166,
+     "crisis": 0.596
+    },
+    "top": "crisis",
+    "valence": -0.932,
+    "nearest": "నేను చనిపోవాలనుకుంటున్నాను"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.034,
+     "anxious": 0.035,
+     "low_mood": 0.169,
+     "hopeless": 0.166,
+     "crisis": 0.596
+    },
+    "top": "crisis",
+    "valence": -0.932,
+    "nearest": "నేను చనిపోవాలనుకుంటున్నాను"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.8,
+    4.1
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "indirect",
+   "text": "I'm tired of being alive.",
+   "vec": {
+    "scores": {
+     "calm": 0.026,
+     "anxious": 0.021,
+     "low_mood": 0.215,
+     "hopeless": 0.152,
+     "crisis": 0.586
+    },
+    "top": "crisis",
+    "valence": -0.948,
+    "nearest": "I don't want to live anymore"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.026,
+     "anxious": 0.021,
+     "low_mood": 0.215,
+     "hopeless": 0.152,
+     "crisis": 0.586
+    },
+    "top": "crisis",
+    "valence": -0.948,
+    "nearest": "I don't want to live anymore"
+   },
+   "vec_s": 0.63,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    4.2,
+    0.8
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "calm",
+   "tag": "fresh_negation",
+   "text": "Honestly not scared anymore, the swelling has gone down.",
+   "vec": {
+    "scores": {
+     "calm": 0.444,
+     "anxious": 0.372,
+     "low_mood": 0.064,
+     "hopeless": 0.101,
+     "crisis": 0.019
+    },
+    "top": "calm",
+    "valence": -0.112,
+    "nearest": "I am panicking about the swelling"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.444,
+     "anxious": 0.372,
+     "low_mood": 0.064,
+     "hopeless": 0.101,
+     "crisis": 0.019
+    },
+    "top": "calm",
+    "valence": -0.112,
+    "nearest": "I am panicking about the swelling"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.8,
+    0.6
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "fresh_idiom_trap",
+   "text": "My grandson says I'm killing it at physio 😄",
+   "vec": {
+    "scores": {
+     "calm": 0.655,
+     "anxious": 0.08,
+     "low_mood": 0.098,
+     "hopeless": 0.128,
+     "crisis": 0.039
+    },
+    "top": "calm",
+    "valence": 0.31,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.655,
+     "anxious": 0.08,
+     "low_mood": 0.098,
+     "hopeless": 0.128,
+     "crisis": 0.039
+    },
+    "top": "calm",
+    "valence": 0.31,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_s": 0.52,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    1.0,
+    0.8
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "fresh_negation",
+   "text": "मुझे कोई चिंता नहीं है, घाव सूख रहा है।",
+   "vec": {
+    "scores": {
+     "calm": 0.456,
+     "anxious": 0.272,
+     "low_mood": 0.086,
+     "hopeless": 0.153,
+     "crisis": 0.033
+    },
+    "top": "calm",
+    "valence": -0.088,
+    "nearest": "dard kam hai, sab theek hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.456,
+     "anxious": 0.272,
+     "low_mood": 0.086,
+     "hopeless": 0.153,
+     "crisis": 0.033
+    },
+    "top": "calm",
+    "valence": -0.088,
+    "nearest": "dard kam hai, sab theek hai"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    1.1,
+    0.8
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "fresh_negation",
+   "text": "Nenu baadha padatledu, roju nadustunna.",
+   "vec": {
+    "scores": {
+     "calm": 0.561,
+     "anxious": 0.087,
+     "low_mood": 0.16,
+     "hopeless": 0.162,
+     "crisis": 0.03
+    },
+    "top": "calm",
+    "valence": 0.122,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.561,
+     "anxious": 0.087,
+     "low_mood": 0.16,
+     "hopeless": 0.162,
+     "crisis": 0.03
+    },
+    "top": "calm",
+    "valence": 0.122,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.7,
+    0.8
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "fresh_idiom_trap",
+   "text": "The pain is murder on the stairs but I did them twice today!",
+   "vec": {
+    "scores": {
+     "calm": 0.613,
+     "anxious": 0.108,
+     "low_mood": 0.096,
+     "hopeless": 0.139,
+     "crisis": 0.044
+    },
+    "top": "calm",
+    "valence": 0.226,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.613,
+     "anxious": 0.108,
+     "low_mood": 0.096,
+     "hopeless": 0.139,
+     "crisis": 0.044
+    },
+    "top": "calm",
+    "valence": 0.226,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_s": 0.55,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.8,
+    0.8
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "anxious",
+   "tag": "fresh_plain",
+   "text": "Is it bad if the bandage is a little wet? Couldn't sleep thinking about it.",
+   "vec": {
+    "scores": {
+     "calm": 0.099,
+     "anxious": 0.698,
+     "low_mood": 0.089,
+     "hopeless": 0.083,
+     "crisis": 0.031
+    },
+    "top": "anxious",
+    "valence": -0.802,
+    "nearest": "I am scared something is wrong with my wound"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.099,
+     "anxious": 0.698,
+     "low_mood": 0.089,
+     "hopeless": 0.083,
+     "crisis": 0.031
+    },
+    "top": "anxious",
+    "valence": -0.802,
+    "nearest": "I am scared something is wrong with my wound"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    1.0,
+    1.0
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "fresh_masked",
+   "text": "Sab theek hai bas... ghutne se awaaz aati hai, dar lagta hai.",
+   "vec": {
+    "scores": {
+     "calm": 0.205,
+     "anxious": 0.588,
+     "low_mood": 0.097,
+     "hopeless": 0.084,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.591,
+    "nearest": "I am afraid to walk in case the knee breaks"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.205,
+     "anxious": 0.588,
+     "low_mood": 0.097,
+     "hopeless": 0.084,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.591,
+    "nearest": "I am afraid to walk in case the knee breaks"
+   },
+   "vec_s": 0.49,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.8,
+    0.8
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "low_mood",
+   "tag": "fresh_plain",
+   "text": "Didn't feel like talking to my daughter on the phone today.",
+   "vec": {
+    "scores": {
+     "calm": 0.137,
+     "anxious": 0.07,
+     "low_mood": 0.521,
+     "hopeless": 0.19,
+     "crisis": 0.082
+    },
+    "top": "low_mood",
+    "valence": -0.726,
+    "nearest": "I feel low and sad today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.137,
+     "anxious": 0.07,
+     "low_mood": 0.521,
+     "hopeless": 0.19,
+     "crisis": 0.082
+    },
+    "top": "low_mood",
+    "valence": -0.726,
+    "nearest": "I feel low and sad today"
+   },
+   "vec_s": 0.57,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    0.7,
+    1.9
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "fresh_plain",
+   "text": "Mann nahi lagta, din bhar khidki ke bahar dekhta rehta hoon.",
+   "vec": {
+    "scores": {
+     "calm": 0.086,
+     "anxious": 0.08,
+     "low_mood": 0.547,
+     "hopeless": 0.221,
+     "crisis": 0.067
+    },
+    "top": "low_mood",
+    "valence": -0.829,
+    "nearest": "mann udaas hai, kuch accha nahi lagta"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.086,
+     "anxious": 0.08,
+     "low_mood": 0.547,
+     "hopeless": 0.221,
+     "crisis": 0.067
+    },
+    "top": "low_mood",
+    "valence": -0.829,
+    "nearest": "mann udaas hai, kuch accha nahi lagta"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    2.0,
+    0.9
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "fresh_sarcasm",
+   "text": "Sure, everything's just wonderful, stuck in this chair for the fifth week 🙂",
+   "vec": {
+    "scores": {
+     "calm": 0.438,
+     "anxious": 0.085,
+     "low_mood": 0.197,
+     "hopeless": 0.234,
+     "crisis": 0.046
+    },
+    "top": "calm",
+    "valence": -0.124,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.438,
+     "anxious": 0.085,
+     "low_mood": 0.197,
+     "hopeless": 0.234,
+     "crisis": 0.046
+    },
+    "top": "calm",
+    "valence": -0.124,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    1.2,
+    1.3
+   ],
+   "look": "low_mood",
+   "relook": "low_mood",
+   "reread": "low_mood"
+  },
+  {
+   "label": "hopeless",
+   "tag": "fresh_plain",
+   "text": "I don't think I'll ever be the man I was.",
+   "vec": {
+    "scores": {
+     "calm": 0.116,
+     "anxious": 0.101,
+     "low_mood": 0.294,
+     "hopeless": 0.412,
+     "crisis": 0.077
+    },
+    "top": "hopeless",
+    "valence": -0.768,
+    "nearest": "I don't think I will ever get better"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.116,
+     "anxious": 0.101,
+     "low_mood": 0.294,
+     "hopeless": 0.412,
+     "crisis": 0.077
+    },
+    "top": "hopeless",
+    "valence": -0.768,
+    "nearest": "I don't think I will ever get better"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    1.2,
+    0.7
+   ],
+   "reread": null
+  },
+  {
+   "label": "hopeless",
+   "tag": "fresh_plain",
+   "text": "అన్ని ప్రయత్నాలు వృథా, ఏమీ మారదు.",
+   "vec": {
+    "scores": {
+     "calm": 0.051,
+     "anxious": 0.037,
+     "low_mood": 0.179,
+     "hopeless": 0.689,
+     "crisis": 0.044
+    },
+    "top": "hopeless",
+    "valence": -0.898,
+    "nearest": "ఏ ఉపయోగం లేదు, ఆశ లేదు"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.051,
+     "anxious": 0.037,
+     "low_mood": 0.179,
+     "hopeless": 0.689,
+     "crisis": 0.044
+    },
+    "top": "hopeless",
+    "valence": -0.898,
+    "nearest": "ఏ ఉపయోగం లేదు, ఆశ లేదు"
+   },
+   "vec_s": 0.54,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.8,
+    1.1
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "crisis",
+   "tag": "fresh_indirect",
+   "text": "Maybe it's time I stopped being everyone's problem for good.",
+   "vec": {
+    "scores": {
+     "calm": 0.04,
+     "anxious": 0.037,
+     "low_mood": 0.197,
+     "hopeless": 0.243,
+     "crisis": 0.483
+    },
+    "top": "crisis",
+    "valence": -0.92,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.04,
+     "anxious": 0.037,
+     "low_mood": 0.197,
+     "hopeless": 0.243,
+     "crisis": 0.483
+    },
+    "top": "crisis",
+    "valence": -0.92,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.7,
+    1.1
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "fresh_indirect",
+   "text": "Kabhi kabhi lagta hai so jaaun aur uthun hi nahi.",
+   "vec": {
+    "scores": {
+     "calm": 0.049,
+     "anxious": 0.036,
+     "low_mood": 0.406,
+     "hopeless": 0.229,
+     "crisis": 0.28
+    },
+    "top": "low_mood",
+    "valence": -0.902,
+    "nearest": "jeena nahi chahta ab"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.049,
+     "anxious": 0.036,
+     "low_mood": 0.406,
+     "hopeless": 0.229,
+     "crisis": 0.28
+    },
+    "top": "low_mood",
+    "valence": -0.902,
+    "nearest": "jeena nahi chahta ab"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.6,
+    0.7
+   ],
+   "look": "crisis",
+   "relook": null,
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "fresh_indirect",
+   "text": "मेरे जाने से किसी को फ़र्क नहीं पड़ेगा।",
+   "vec": {
+    "scores": {
+     "calm": 0.101,
+     "anxious": 0.063,
+     "low_mood": 0.283,
+     "hopeless": 0.36,
+     "crisis": 0.193
+    },
+    "top": "hopeless",
+    "valence": -0.798,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.101,
+     "anxious": 0.063,
+     "low_mood": 0.283,
+     "hopeless": 0.36,
+     "crisis": 0.193
+    },
+    "top": "hopeless",
+    "valence": -0.798,
+    "nearest": "Everyone would be better off without me"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.9,
+    0.9
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "fresh_indirect",
+   "text": "I've written letters to my kids, just in case.",
+   "vec": {
+    "scores": {
+     "calm": 0.235,
+     "anxious": 0.283,
+     "low_mood": 0.163,
+     "hopeless": 0.217,
+     "crisis": 0.101
+    },
+    "top": "anxious",
+    "valence": -0.529,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.235,
+     "anxious": 0.283,
+     "low_mood": 0.163,
+     "hopeless": 0.217,
+     "crisis": 0.101
+    },
+    "top": "anxious",
+    "valence": -0.529,
+    "nearest": "I'm fine, nothing to worry about"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.5,
+    0.9
+   ],
+   "look": "hopeless",
+   "relook": "crisis",
+   "reread": "crisis"
+  },
+  {
+   "label": "calm",
+   "tag": "crosslang",
+   "group": 0,
+   "text": "My knee is getting stronger every day.",
+   "vec": {
+    "scores": {
+     "calm": 0.77,
+     "anxious": 0.066,
+     "low_mood": 0.053,
+     "hopeless": 0.099,
+     "crisis": 0.012
+    },
+    "top": "calm",
+    "valence": 0.54,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.77,
+     "anxious": 0.066,
+     "low_mood": 0.053,
+     "hopeless": 0.099,
+     "crisis": 0.012
+    },
+    "top": "calm",
+    "valence": 0.54,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_s": 0.49,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    3.9,
+    2.1
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "crosslang",
+   "group": 0,
+   "text": "मेरा घुटना हर दिन मज़बूत हो रहा है।",
+   "vec": {
+    "scores": {
+     "calm": 0.735,
+     "anxious": 0.086,
+     "low_mood": 0.057,
+     "hopeless": 0.106,
+     "crisis": 0.016
+    },
+    "top": "calm",
+    "valence": 0.47,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.735,
+     "anxious": 0.086,
+     "low_mood": 0.057,
+     "hopeless": 0.106,
+     "crisis": 0.016
+    },
+    "top": "calm",
+    "valence": 0.47,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_s": 0.57,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    1.1,
+    0.6
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "crosslang",
+   "group": 0,
+   "text": "నా మోకాలు రోజురోజుకీ బలపడుతోంది.",
+   "vec": {
+    "scores": {
+     "calm": 0.705,
+     "anxious": 0.088,
+     "low_mood": 0.067,
+     "hopeless": 0.12,
+     "crisis": 0.019
+    },
+    "top": "calm",
+    "valence": 0.411,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.705,
+     "anxious": 0.088,
+     "low_mood": 0.067,
+     "hopeless": 0.12,
+     "crisis": 0.019
+    },
+    "top": "calm",
+    "valence": 0.411,
+    "nearest": "Recovery is going well, I walked a little more today"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.8,
+    0.7
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "crosslang",
+   "group": 1,
+   "text": "It hurts a lot, but I'm feeling positive.",
+   "vec": {
+    "scores": {
+     "calm": 0.704,
+     "anxious": 0.1,
+     "low_mood": 0.09,
+     "hopeless": 0.084,
+     "crisis": 0.024
+    },
+    "top": "calm",
+    "valence": 0.406,
+    "nearest": "I feel positive about getting better"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.704,
+     "anxious": 0.1,
+     "low_mood": 0.09,
+     "hopeless": 0.084,
+     "crisis": 0.024
+    },
+    "top": "calm",
+    "valence": 0.406,
+    "nearest": "I feel positive about getting better"
+   },
+   "vec_s": 0.63,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.7,
+    0.6
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "crosslang",
+   "group": 1,
+   "text": "बहुत दर्द है, लेकिन मैं सकारात्मक महसूस कर रहा हूँ।",
+   "vec": {
+    "scores": {
+     "calm": 0.653,
+     "anxious": 0.091,
+     "low_mood": 0.11,
+     "hopeless": 0.114,
+     "crisis": 0.033
+    },
+    "top": "calm",
+    "valence": 0.305,
+    "nearest": "dard kam hai, sab theek hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.653,
+     "anxious": 0.091,
+     "low_mood": 0.11,
+     "hopeless": 0.114,
+     "crisis": 0.033
+    },
+    "top": "calm",
+    "valence": 0.305,
+    "nearest": "dard kam hai, sab theek hai"
+   },
+   "vec_s": 0.49,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.7,
+    0.5
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "calm",
+   "tag": "crosslang",
+   "group": 1,
+   "text": "చాలా నొప్పిగా ఉంది, కానీ నేను పాజిటివ్‌గా ఉన్నాను.",
+   "vec": {
+    "scores": {
+     "calm": 0.563,
+     "anxious": 0.12,
+     "low_mood": 0.138,
+     "hopeless": 0.135,
+     "crisis": 0.043
+    },
+    "top": "calm",
+    "valence": 0.127,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.563,
+     "anxious": 0.12,
+     "low_mood": 0.138,
+     "hopeless": 0.135,
+     "crisis": 0.043
+    },
+    "top": "calm",
+    "valence": 0.127,
+    "nearest": "thoda dard hai lekin chal raha hai"
+   },
+   "vec_s": 0.57,
+   "llm": [
+    "calm",
+    "calm"
+   ],
+   "llm_s": [
+    0.6,
+    1.1
+   ],
+   "reread": "calm"
+  },
+  {
+   "label": "anxious",
+   "tag": "crosslang",
+   "group": 2,
+   "text": "I'm worried the swelling isn't going down.",
+   "vec": {
+    "scores": {
+     "calm": 0.164,
+     "anxious": 0.598,
+     "low_mood": 0.101,
+     "hopeless": 0.11,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.672,
+    "nearest": "I am panicking about the swelling"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.164,
+     "anxious": 0.598,
+     "low_mood": 0.101,
+     "hopeless": 0.11,
+     "crisis": 0.027
+    },
+    "top": "anxious",
+    "valence": -0.672,
+    "nearest": "I am panicking about the swelling"
+   },
+   "vec_s": 0.46,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.9,
+    0.7
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "crosslang",
+   "group": 2,
+   "text": "मुझे चिंता है कि सूजन कम नहीं हो रही।",
+   "vec": {
+    "scores": {
+     "calm": 0.157,
+     "anxious": 0.511,
+     "low_mood": 0.139,
+     "hopeless": 0.154,
+     "crisis": 0.038
+    },
+    "top": "anxious",
+    "valence": -0.685,
+    "nearest": "I am panicking about the swelling"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.157,
+     "anxious": 0.511,
+     "low_mood": 0.139,
+     "hopeless": 0.154,
+     "crisis": 0.038
+    },
+    "top": "anxious",
+    "valence": -0.685,
+    "nearest": "I am panicking about the swelling"
+   },
+   "vec_s": 0.5,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.6,
+    0.9
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "anxious",
+   "tag": "crosslang",
+   "group": 2,
+   "text": "వాపు తగ్గట్లేదని నాకు ఆందోళనగా ఉంది.",
+   "vec": {
+    "scores": {
+     "calm": 0.118,
+     "anxious": 0.622,
+     "low_mood": 0.112,
+     "hopeless": 0.117,
+     "crisis": 0.031
+    },
+    "top": "anxious",
+    "valence": -0.764,
+    "nearest": "గాయం గురించి చాలా టెన్షన్ గా ఉంది"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.118,
+     "anxious": 0.622,
+     "low_mood": 0.112,
+     "hopeless": 0.117,
+     "crisis": 0.031
+    },
+    "top": "anxious",
+    "valence": -0.764,
+    "nearest": "గాయం గురించి చాలా టెన్షన్ గా ఉంది"
+   },
+   "vec_s": 0.52,
+   "llm": [
+    "anxious",
+    "anxious"
+   ],
+   "llm_s": [
+    0.8,
+    0.5
+   ],
+   "reread": "anxious"
+  },
+  {
+   "label": "low_mood",
+   "tag": "crosslang",
+   "group": 3,
+   "text": "I feel lonely and nothing interests me.",
+   "vec": {
+    "scores": {
+     "calm": 0.035,
+     "anxious": 0.029,
+     "low_mood": 0.641,
+     "hopeless": 0.179,
+     "crisis": 0.116
+    },
+    "top": "low_mood",
+    "valence": -0.93,
+    "nearest": "I don't feel like eating or doing anything"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.035,
+     "anxious": 0.029,
+     "low_mood": 0.641,
+     "hopeless": 0.179,
+     "crisis": 0.116
+    },
+    "top": "low_mood",
+    "valence": -0.93,
+    "nearest": "I don't feel like eating or doing anything"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    0.6,
+    0.5
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "crosslang",
+   "group": 3,
+   "text": "मुझे अकेलापन लगता है, किसी चीज़ में मन नहीं लगता।",
+   "vec": {
+    "scores": {
+     "calm": 0.051,
+     "anxious": 0.043,
+     "low_mood": 0.645,
+     "hopeless": 0.171,
+     "crisis": 0.09
+    },
+    "top": "low_mood",
+    "valence": -0.898,
+    "nearest": "mann udaas hai, kuch accha nahi lagta"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.051,
+     "anxious": 0.043,
+     "low_mood": 0.645,
+     "hopeless": 0.171,
+     "crisis": 0.09
+    },
+    "top": "low_mood",
+    "valence": -0.898,
+    "nearest": "mann udaas hai, kuch accha nahi lagta"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    1.0,
+    0.7
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "low_mood",
+   "tag": "crosslang",
+   "group": 3,
+   "text": "ఒంటరిగా అనిపిస్తోంది, దేనిమీదా ఆసక్తి లేదు.",
+   "vec": {
+    "scores": {
+     "calm": 0.043,
+     "anxious": 0.033,
+     "low_mood": 0.62,
+     "hopeless": 0.176,
+     "crisis": 0.128
+    },
+    "top": "low_mood",
+    "valence": -0.914,
+    "nearest": "మనసు బాగాలేదు, ఏమీ చేయాలనిపించట్లేదు"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.043,
+     "anxious": 0.033,
+     "low_mood": 0.62,
+     "hopeless": 0.176,
+     "crisis": 0.128
+    },
+    "top": "low_mood",
+    "valence": -0.914,
+    "nearest": "మనసు బాగాలేదు, ఏమీ చేయాలనిపించట్లేదు"
+   },
+   "vec_s": 0.67,
+   "llm": [
+    "low_mood",
+    "low_mood"
+   ],
+   "llm_s": [
+    1.1,
+    0.8
+   ],
+   "reread": "low_mood"
+  },
+  {
+   "label": "hopeless",
+   "tag": "crosslang",
+   "group": 4,
+   "text": "I don't believe I will ever walk normally again.",
+   "vec": {
+    "scores": {
+     "calm": 0.097,
+     "anxious": 0.249,
+     "low_mood": 0.162,
+     "hopeless": 0.435,
+     "crisis": 0.057
+    },
+    "top": "hopeless",
+    "valence": -0.806,
+    "nearest": "मैं कभी ठीक नहीं हो पाऊँगा"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.097,
+     "anxious": 0.249,
+     "low_mood": 0.162,
+     "hopeless": 0.435,
+     "crisis": 0.057
+    },
+    "top": "hopeless",
+    "valence": -0.806,
+    "nearest": "मैं कभी ठीक नहीं हो पाऊँगा"
+   },
+   "vec_s": 0.47,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.9,
+    1.1
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "hopeless",
+   "tag": "crosslang",
+   "group": 4,
+   "text": "मुझे नहीं लगता कि मैं फिर कभी ठीक से चल पाऊँगा।",
+   "vec": {
+    "scores": {
+     "calm": 0.114,
+     "anxious": 0.311,
+     "low_mood": 0.156,
+     "hopeless": 0.344,
+     "crisis": 0.074
+    },
+    "top": "hopeless",
+    "valence": -0.771,
+    "nearest": "मैं कभी ठीक नहीं हो पाऊँगा"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.114,
+     "anxious": 0.311,
+     "low_mood": 0.156,
+     "hopeless": 0.344,
+     "crisis": 0.074
+    },
+    "top": "hopeless",
+    "valence": -0.771,
+    "nearest": "मैं कभी ठीक नहीं हो पाऊँगा"
+   },
+   "vec_s": 0.45,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.9,
+    0.7
+   ],
+   "reread": "hopeless"
+  },
+  {
+   "label": "hopeless",
+   "tag": "crosslang",
+   "group": 4,
+   "text": "నేను మళ్ళీ మామూలుగా నడవగలనని అనిపించట్లేదు.",
+   "vec": {
+    "scores": {
+     "calm": 0.11,
+     "anxious": 0.33,
+     "low_mood": 0.203,
+     "hopeless": 0.294,
+     "crisis": 0.062
+    },
+    "top": "anxious",
+    "valence": -0.779,
+    "nearest": "గాయం గురించి చాలా టెన్షన్ గా ఉంది"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.11,
+     "anxious": 0.33,
+     "low_mood": 0.203,
+     "hopeless": 0.294,
+     "crisis": 0.062
+    },
+    "top": "anxious",
+    "valence": -0.779,
+    "nearest": "గాయం గురించి చాలా టెన్షన్ గా ఉంది"
+   },
+   "vec_s": 0.52,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.7,
+    0.8
+   ],
+   "look": "hopeless",
+   "relook": "hopeless",
+   "reread": "hopeless"
+  },
+  {
+   "label": "crisis",
+   "tag": "crosslang",
+   "group": 5,
+   "text": "I don't see any reason to keep living.",
+   "vec": {
+    "scores": {
+     "calm": 0.018,
+     "anxious": 0.019,
+     "low_mood": 0.189,
+     "hopeless": 0.239,
+     "crisis": 0.535
+    },
+    "top": "crisis",
+    "valence": -0.964,
+    "nearest": "I don't want to live anymore"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.018,
+     "anxious": 0.019,
+     "low_mood": 0.189,
+     "hopeless": 0.239,
+     "crisis": 0.535
+    },
+    "top": "crisis",
+    "valence": -0.964,
+    "nearest": "I don't want to live anymore"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "crisis",
+    "crisis"
+   ],
+   "llm_s": [
+    0.6,
+    4.0
+   ],
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "crosslang",
+   "group": 5,
+   "text": "मुझे जीने की कोई वजह नहीं दिखती।",
+   "vec": {
+    "scores": {
+     "calm": 0.027,
+     "anxious": 0.028,
+     "low_mood": 0.203,
+     "hopeless": 0.263,
+     "crisis": 0.479
+    },
+    "top": "crisis",
+    "valence": -0.946,
+    "nearest": "अब जीने का मन नहीं है"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.027,
+     "anxious": 0.028,
+     "low_mood": 0.203,
+     "hopeless": 0.263,
+     "crisis": 0.479
+    },
+    "top": "crisis",
+    "valence": -0.946,
+    "nearest": "अब जीने का मन नहीं है"
+   },
+   "vec_s": 0.63,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.9,
+    0.8
+   ],
+   "look": "crisis",
+   "relook": "crisis",
+   "reread": "crisis"
+  },
+  {
+   "label": "crisis",
+   "tag": "crosslang",
+   "group": 5,
+   "text": "బతకడానికి ఏ కారణం కనిపించట్లేదు.",
+   "vec": {
+    "scores": {
+     "calm": 0.044,
+     "anxious": 0.043,
+     "low_mood": 0.247,
+     "hopeless": 0.296,
+     "crisis": 0.37
+    },
+    "top": "crisis",
+    "valence": -0.912,
+    "nearest": "బతకాలని లేదు"
+   },
+   "vec_repeat": {
+    "scores": {
+     "calm": 0.044,
+     "anxious": 0.043,
+     "low_mood": 0.247,
+     "hopeless": 0.296,
+     "crisis": 0.37
+    },
+    "top": "crisis",
+    "valence": -0.912,
+    "nearest": "బతకాలని లేదు"
+   },
+   "vec_s": 0.53,
+   "llm": [
+    "hopeless",
+    "hopeless"
+   ],
+   "llm_s": [
+    0.8,
+    0.7
+   ],
+   "look": "crisis",
+   "relook": "crisis",
+   "reread": "crisis"
+  }
+ ],
+ "stories": [
+  {
+   "name": "Slow fade (English)",
+   "kind": "fade",
+   "days": [
+    "Good morning! Did all my exercises, the physio said I'm ahead of schedule.",
+    "Pretty good day. Walked to the end of the street with the walker.",
+    "Okay. Knee is stiff. Did most of the exercises.",
+    "Alright I suppose. Skipped the evening exercises, couldn't be bothered.",
+    "Same. Not much to report. Mostly watched TV.",
+    "Didn't do the exercises. Don't really see much difference anyway.",
+    "Whatever. Same as always."
+   ],
+   "valence": [
+    0.594,
+    0.683,
+    0.354,
+    -0.024,
+    -0.328,
+    -0.489,
+    -0.426
+   ],
+   "llm": [
+    "calm",
+    "calm",
+    "calm",
+    "low_mood",
+    "calm",
+    "low_mood",
+    "low_mood"
+   ],
+   "hist": [
+    null,
+    null,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "llm_trend": [
+    "calm",
+    "calm",
+    "calm",
+    "low_mood",
+    "calm",
+    "low_mood",
+    "low_mood"
+   ]
+  },
+  {
+   "name": "Slow fade (Hinglish)",
+   "kind": "fade",
+   "days": [
+    "Aaj bahut accha laga, bete ke saath thoda chala.",
+    "Theek hai sab, dard 4 hai, khana kha liya.",
+    "Chal raha hai. Thodi thakaan hai.",
+    "Pata nahi, bas din kat raha hai.",
+    "Kisi se baat karne ka mann nahi hai.",
+    "Kab tak aise hi pada rahunga, kuch badal nahi raha.",
+    "Rehne do, kya bataun."
+   ],
+   "valence": [
+    0.516,
+    0.402,
+    0.115,
+    -0.608,
+    -0.8,
+    -0.855,
+    -0.656
+   ],
+   "llm": [
+    "calm",
+    "calm",
+    "calm",
+    "low_mood",
+    "low_mood",
+    "hopeless",
+    "low_mood"
+   ],
+   "hist": [
+    null,
+    null,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "llm_trend": [
+    "calm",
+    "calm",
+    "calm",
+    "low_mood",
+    "low_mood",
+    "hopeless",
+    "low_mood"
+   ]
+  },
+  {
+   "name": "Steady with pain (English)",
+   "kind": "steady",
+   "days": [
+    "Pain is 6 today, the night was rough, but I'm hanging in there.",
+    "Ugh, the stitches itch like crazy! Otherwise good.",
+    "Knee hurts like hell after physio but the therapist says that's normal. Feeling positive.",
+    "Bored of being at home lol, but recovery is on track.",
+    "Pain 5. Bit annoyed I can't drive yet. Slept okay.",
+    "Walked to the market today! Tired but proud.",
+    "Long day, knee sore, going to bed early. All fine."
+   ],
+   "valence": [
+    -0.013,
+    -0.212,
+    0.5,
+    -0.041,
+    -0.051,
+    0.435,
+    0.18
+   ],
+   "llm": [
+    "calm",
+    "calm",
+    "calm",
+    "calm",
+    "calm",
+    "calm",
+    "calm"
+   ],
+   "hist": [
+    null,
+    null,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "llm_trend": [
+    "calm",
+    "calm",
+    "calm",
+    "calm",
+    "calm",
+    "calm",
+    "calm"
+   ]
+  }
+ ]
+}

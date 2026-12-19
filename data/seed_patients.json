@@ -1,0 +1,24 @@
+[
+  {"name": "Asha Reddy", "age": 61, "surgery": "Laparoscopic cholecystectomy", "conditions": "Hypothyroidism", "lang": "te", "day": 3,
+   "plan": {"tasks": [
+      {"kind": "medicine", "text_en": "Paracetamol 650 mg after food", "text_local": "భోజనం తర్వాత పారాసిటమాల్ 650 mg", "start_day": 1, "end_day": 5, "times": "08:00, 20:00"},
+      {"kind": "medicine", "text_en": "Levothyroxine 50 mcg empty stomach (continue)", "text_local": "ఖాళీ కడుపుతో లెవోథైరాక్సిన్ 50 mcg (కొనసాగించండి)", "start_day": 1, "end_day": 14, "times": "06:30"},
+      {"kind": "wound", "text_en": "Keep port-site dressings dry", "text_local": "గాయం కట్లను పొడిగా ఉంచండి", "start_day": 1, "end_day": 7, "times": "all day"},
+      {"kind": "diet", "text_en": "Light, low-fat meals", "text_local": "తేలికపాటి, తక్కువ కొవ్వు భోజనం", "start_day": 1, "end_day": 14, "times": "all day"}],
+    "red_flags": ["Fever above 38 C", "Yellow eyes or skin", "Severe abdominal pain"], "possible_conflicts": [], "unclear": []},
+   "checkins": [
+      {"day": 1, "reply": "noppi konchem undi kani baagane unna", "status": 0, "valence": 0.62, "top": "calm", "pain": 3, "hits": []},
+      {"day": 2, "reply": "ఈ రోజు బాగుంది, నడిచాను", "status": 0, "valence": 0.71, "top": "calm", "pain": 2, "hits": []}]},
+  {"name": "Imran Shaikh", "age": 45, "surgery": "Open inguinal hernia repair", "conditions": "None", "lang": "en", "day": 4,
+   "plan": {"tasks": [
+      {"kind": "medicine", "text_en": "Paracetamol 650 mg after food", "text_local": "Paracetamol 650 mg after food", "start_day": 1, "end_day": 5, "times": "08:00, 14:00, 20:00"},
+      {"kind": "activity", "text_en": "No lifting over 5 kg", "text_local": "No lifting over 5 kg", "start_day": 1, "end_day": 14, "times": "all day"},
+      {"kind": "wound", "text_en": "Keep the wound dry, shower from day 3", "text_local": "Keep the wound dry, shower from day 3", "start_day": 1, "end_day": 7, "times": "all day"}],
+    "red_flags": ["Fever above 38 C", "Swelling or discharge at the wound", "Unable to pass urine"], "possible_conflicts": [], "unclear": []},
+   "checkins": [
+      {"day": 1, "reply": "Pain 4, walked around the house, slept okay", "status": 0, "valence": 0.48, "top": "calm", "pain": 4, "hits": []},
+      {"day": 2, "reply": "Pain 3. All good.", "status": 0, "valence": 0.66, "top": "calm", "pain": 3, "hits": []},
+      {"day": 3, "reply": "Pain went up to 6, the area near the cut looks a bit red", "status": 1, "valence": 0.12, "top": "anxious", "pain": 6,
+       "hits": [{"id": "R-PAIN", "level": 1, "msg": "High or sharply rising pain", "quote": "Pain went up to 6"},
+                {"id": "R-REDNESS", "level": 1, "msg": "Wound redness", "quote": "looks a bit red"}]}]}
+]

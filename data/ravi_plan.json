@@ -1,0 +1,21 @@
+{
+  "tasks": [
+    {"kind": "medicine", "text_en": "Paracetamol 650 mg after food (for pain)", "text_local": "पैरासिटामोल 650 mg खाने के बाद (दर्द के लिए)", "start_day": 1, "end_day": 7, "times": "08:00, 14:00, 20:00"},
+    {"kind": "medicine", "text_en": "Cefuroxime 500 mg after food (antibiotic)", "text_local": "सेफ्यूरॉक्साइम 500 mg खाने के बाद (एंटीबायोटिक)", "start_day": 1, "end_day": 5, "times": "08:00, 20:00"},
+    {"kind": "medicine", "text_en": "Rivaroxaban 10 mg (prevents clots, do not miss)", "text_local": "रिवारॉक्साबैन 10 mg (खून का थक्का रोकने के लिए, छोड़ें नहीं)", "start_day": 1, "end_day": 14, "times": "20:00"},
+    {"kind": "medicine", "text_en": "Pantoprazole 40 mg before breakfast (protects stomach)", "text_local": "पैंटोप्राज़ोल 40 mg नाश्ते से पहले (पेट की रक्षा के लिए)", "start_day": 1, "end_day": 14, "times": "07:30"},
+    {"kind": "medicine", "text_en": "Metformin 500 mg with food (diabetes, continue)", "text_local": "मेटफॉर्मिन 500 mg खाने के साथ (डायबिटीज़, जारी रखें)", "start_day": 1, "end_day": 14, "times": "08:00, 20:00"},
+    {"kind": "medicine", "text_en": "Amlodipine 5 mg (blood pressure, continue)", "text_local": "एम्लोडिपिन 5 mg (ब्लड प्रेशर, जारी रखें)", "start_day": 1, "end_day": 14, "times": "08:00"},
+    {"kind": "wound", "text_en": "Keep the dressing clean and dry, do not wet the wound", "text_local": "पट्टी साफ़ और सूखी रखें, घाव को गीला न करें", "start_day": 1, "end_day": 14, "times": "all day"},
+    {"kind": "activity", "text_en": "Walk with walker 4 times, a little more each day", "text_local": "वॉकर से दिन में 4 बार चलें, रोज़ थोड़ा ज़्यादा", "start_day": 1, "end_day": 14, "times": "4 times a day"},
+    {"kind": "activity", "text_en": "Physio exercises (ankle pumps, quad sets, heel slides, knee bending), then ice 15 min", "text_local": "फिज़ियो व्यायाम (एंकल पंप, क्वाड सेट, हील स्लाइड, घुटना मोड़ना), फिर 15 मिनट बर्फ़", "start_day": 1, "end_day": 14, "times": "09:00, 14:00, 19:00"},
+    {"kind": "diet", "text_en": "Diabetic diet with protein (dal, eggs, paneer), 2-3 litres water", "text_local": "डायबिटीज़ वाला खाना, प्रोटीन (दाल, अंडे, पनीर), 2-3 लीटर पानी", "start_day": 1, "end_day": 14, "times": "all day"},
+    {"kind": "diet", "text_en": "Check fasting blood sugar and note it down", "text_local": "सुबह खाली पेट शुगर जाँचें और लिख लें", "start_day": 1, "end_day": 14, "times": "07:00"},
+    {"kind": "follow_up", "text_en": "Clinic visit for dressing change", "text_local": "पट्टी बदलवाने के लिए क्लिनिक जाएँ", "start_day": 3, "end_day": 3, "times": "morning"},
+    {"kind": "follow_up", "text_en": "OPD visit for dressing", "text_local": "पट्टी के लिए OPD जाएँ", "start_day": 7, "end_day": 7, "times": "morning"},
+    {"kind": "follow_up", "text_en": "OPD visit for staple removal and X-ray", "text_local": "टाँके (स्टेपल) निकलवाने और एक्स-रे के लिए OPD जाएँ", "start_day": 14, "end_day": 14, "times": "morning"}
+  ],
+  "red_flags": ["Fever above 38 C (100.4 F)", "Pus, discharge or opening of the wound", "Increasing redness around the wound", "Pain or swelling in the calf", "Chest pain or difficulty breathing", "Bleeding that does not stop", "Blood sugar above 300 mg/dL"],
+  "possible_conflicts": ["Ibuprofen (SOS) together with Rivaroxaban may raise bleeding risk - should it be avoided?", "Ibuprofen may raise blood pressure in a hypertensive patient - is paracetamol alone preferred?"],
+  "unclear": ["Ibuprofen 'SOS for severe pain' has no stop date"]
+}

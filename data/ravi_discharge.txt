@@ -1,0 +1,40 @@
+SYNTHETIC SAMPLE - NOT A REAL PATIENT
+DISCHARGE SUMMARY - Department of Orthopaedics, Sample Multispeciality Hospital
+
+Patient: Ravi Kumar (synthetic)   Age/Sex: 58/M   IP No: DEMO-0001
+Date of surgery: Day -3   Date of discharge: Day 0
+Diagnosis: Primary osteoarthritis, right knee
+Procedure: Right total knee replacement (cemented), under spinal anaesthesia
+Co-morbidities: Type 2 diabetes mellitus (8 years), Hypertension (5 years)
+Hospital course: Uneventful. Mobilised with walker on post-op day 1. Wound healthy at discharge, staples in situ.
+
+Medications on discharge:
+1. Tab Paracetamol 650 mg - 1 tab three times a day after food x 7 days
+2. Tab Cefuroxime 500 mg - 1 tab twice a day after food x 5 days
+3. Tab Rivaroxaban 10 mg - 1 tab once daily at 8 pm x 14 days (to prevent clots). Do not miss.
+4. Tab Pantoprazole 40 mg - once daily before breakfast x 14 days
+5. Tab Ibuprofen 400 mg - SOS for severe pain, max twice a day
+6. Tab Metformin 500 mg - twice a day with food - CONTINUE
+7. Tab Amlodipine 5 mg - once daily morning - CONTINUE
+
+Wound care: Keep dressing clean and dry. Do not wet the wound. Dressing change at clinic on Day 3 and Day 7.
+Staple removal on Day 14 at OPD.
+
+Activity: Walk with walker at least 4 times a day, increase distance daily. Physiotherapy exercises
+(ankle pumps, quadriceps sets, heel slides, knee bending) 3 times a day as taught. Ice pack 15 minutes
+after exercises. Avoid sitting cross-legged or squatting. Keep the leg straight while lying, no pillow under the knee.
+
+Diet: Diabetic diet. Adequate protein (dal, eggs, paneer). Drink 2-3 litres of water.
+Check fasting blood sugar every morning and note it down.
+
+Follow-up: OPD on Day 7 (dressing) and Day 14 (staple removal, X-ray).
+
+Return to hospital / call immediately if:
+- Fever above 38 C (100.4 F)
+- Pus, discharge or opening of the wound, or increasing redness around the wound
+- Pain or swelling in the calf
+- Chest pain or difficulty in breathing
+- Bleeding that does not stop
+- Blood sugar above 300 mg/dL
+
+Signed: Dr. A. Sample, Consultant Orthopaedics (synthetic)
