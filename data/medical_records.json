@@ -1,0 +1,91 @@
+{
+  "_note": "SYNTHETIC SAMPLE DATA, not real patients. Keyed by patient name; validated by saathi.models.MedicalRecord when seeded. Dates match each patient's discharge plan (plan day 1 = first day at home).",
+  "Ravi Kumar": {
+    "profile": {"blood_group": "B+", "height_cm": 168, "weight_kg": 82, "smoking": "Former smoker, quit 2015", "alcohol": "Occasional",
+                "allergy_status": "known", "notes": "Lives with wife and son. Walks with a walker since surgery."},
+    "allergies": [
+      {"substance": "Penicillin (amoxicillin)", "kind": "drug", "reaction": "Hives (urticaria)", "severity": "moderate", "noted": "2009",
+       "notes": "Received cefuroxime in hospital in December 2026 without a reaction."},
+      {"substance": "Adhesive plaster tape", "kind": "other", "reaction": "Itchy rash under dressings", "severity": "mild", "noted": "2026-12",
+       "notes": "Use paper tape or a silicone dressing."}
+    ],
+    "conditions": [
+      {"name": "Type 2 diabetes mellitus", "status": "active", "since": "2018"},
+      {"name": "Hypertension", "status": "active", "since": "2021"},
+      {"name": "Primary osteoarthritis, right knee", "status": "active", "since": "2020", "notes": "Right total knee replacement on 2026-12-15."}
+    ],
+    "procedures": [
+      {"name": "Right total knee replacement (cemented)", "date": "2026-12-15", "notes": "Spinal anaesthesia. Uneventful. Discharged 2026-12-18."},
+      {"name": "Cataract surgery, left eye", "date": "2022-11", "notes": "Local anaesthesia."}
+    ],
+    "prescriptions": [
+      {"drug": "Paracetamol", "dose": "650 mg", "frequency": "Three times a day after food", "status": "active", "start": "2026-12-19", "end": "2026-12-25",
+       "prescriber": "Dr. A. Sample, Orthopaedics (synthetic)", "reason": "Pain after knee replacement"},
+      {"drug": "Cefuroxime", "dose": "500 mg", "frequency": "Twice a day after food", "status": "active", "start": "2026-12-19", "end": "2026-12-23",
+       "prescriber": "Dr. A. Sample, Orthopaedics (synthetic)", "reason": "Antibiotic after surgery"},
+      {"drug": "Rivaroxaban", "dose": "10 mg", "frequency": "Once daily at 8 pm", "status": "active", "start": "2026-12-19", "end": "2027-01-01",
+       "prescriber": "Dr. A. Sample, Orthopaedics (synthetic)", "reason": "Prevents blood clots after surgery"},
+      {"drug": "Pantoprazole", "dose": "40 mg", "frequency": "Once daily before breakfast", "status": "active", "start": "2026-12-19", "end": "2027-01-01",
+       "prescriber": "Dr. A. Sample, Orthopaedics (synthetic)", "reason": "Protects the stomach"},
+      {"drug": "Ibuprofen", "dose": "400 mg", "frequency": "Only if severe pain, at most twice a day", "status": "active", "start": "2026-12-19",
+       "prescriber": "Dr. A. Sample, Orthopaedics (synthetic)", "reason": "Severe pain (flagged for review: bleeding risk with rivaroxaban, may raise blood pressure)"},
+      {"drug": "Metformin", "dose": "500 mg", "frequency": "Twice a day with food", "status": "active", "start": "2018",
+       "prescriber": "Dr. B. Sample, Diabetology (synthetic)", "reason": "Type 2 diabetes"},
+      {"drug": "Amlodipine", "dose": "5 mg", "frequency": "Once daily in the morning", "status": "active", "start": "2021",
+       "prescriber": "Family physician (synthetic)", "reason": "Hypertension"},
+      {"drug": "Glimepiride", "dose": "1 mg", "frequency": "Once daily before breakfast", "status": "stopped", "start": "2022-03", "end": "2023-08",
+       "prescriber": "Dr. B. Sample, Diabetology (synthetic)", "reason": "Type 2 diabetes", "stop_reason": "Episodes of low blood sugar (hypoglycaemia)"},
+      {"drug": "Diclofenac", "dose": "50 mg", "frequency": "Twice a day after food", "status": "stopped", "start": "2025-06", "end": "2025-09",
+       "prescriber": "Family physician (synthetic)", "reason": "Right knee pain (osteoarthritis)", "stop_reason": "Acidity and raised blood pressure"}
+    ]
+  },
+  "Asha Reddy": {
+    "profile": {"blood_group": "O+", "height_cm": 154, "weight_kg": 63, "smoking": "Never", "alcohol": "Never",
+                "pregnancy": "Not applicable (post-menopausal)", "allergy_status": "known", "notes": "Lives with her daughter."},
+    "allergies": [
+      {"substance": "Codeine", "kind": "drug", "reaction": "Severe vomiting", "severity": "moderate", "noted": "2018",
+       "notes": "Intolerance rather than a true allergy. Avoid codeine-containing painkillers."},
+      {"substance": "Co-trimoxazole (sulfonamide)", "kind": "drug", "reaction": "Skin rash", "severity": "mild", "noted": "2012"}
+    ],
+    "conditions": [
+      {"name": "Hypothyroidism", "status": "active", "since": "2010"},
+      {"name": "Gallstones with biliary colic", "status": "resolved", "since": "2026-08", "notes": "Gallbladder removed on 2026-12-15."}
+    ],
+    "procedures": [
+      {"name": "Laparoscopic cholecystectomy", "date": "2026-12-15", "notes": "General anaesthesia. Uneventful. Discharged 2026-12-16."},
+      {"name": "Caesarean section", "date": "1994", "notes": "Spinal anaesthesia."}
+    ],
+    "prescriptions": [
+      {"drug": "Paracetamol", "dose": "650 mg", "frequency": "Twice a day after food", "status": "active", "start": "2026-12-17", "end": "2026-12-21",
+       "prescriber": "Dr. C. Sample, General Surgery (synthetic)", "reason": "Pain after surgery"},
+      {"drug": "Levothyroxine", "dose": "50 mcg", "frequency": "Once daily on an empty stomach, 30 minutes before breakfast", "status": "active", "start": "2015-06",
+       "prescriber": "Dr. D. Sample, Endocrinology (synthetic)", "reason": "Hypothyroidism"},
+      {"drug": "Levothyroxine", "dose": "25 mcg", "frequency": "Once daily on an empty stomach", "status": "stopped", "start": "2010-04", "end": "2015-06",
+       "prescriber": "Dr. D. Sample, Endocrinology (synthetic)", "reason": "Hypothyroidism", "stop_reason": "Dose increased to 50 mcg (TSH still high)"},
+      {"drug": "Drotaverine", "dose": "80 mg", "frequency": "When needed for colic pain, up to 3 times a day", "status": "completed", "start": "2026-08", "end": "2026-12-14",
+       "prescriber": "Dr. C. Sample, General Surgery (synthetic)", "reason": "Biliary colic"},
+      {"drug": "Pantoprazole", "dose": "40 mg", "frequency": "Once daily before breakfast", "status": "completed", "start": "2026-10", "end": "2026-12-14",
+       "prescriber": "Dr. C. Sample, General Surgery (synthetic)", "reason": "Indigestion with gallstones"}
+    ]
+  },
+  "Imran Shaikh": {
+    "profile": {"blood_group": "A+", "height_cm": 175, "weight_kg": 78,
+                "smoking": "Current smoker, about 10 cigarettes a day. Advised to stop: smoking slows wound healing and coughing strains the repair.",
+                "alcohol": "None", "allergy_status": "none known", "notes": "Office worker. Lives alone."},
+    "allergies": [],
+    "conditions": [
+      {"name": "Kidney stone, left side", "status": "resolved", "since": "2019-07", "notes": "Passed without surgery."}
+    ],
+    "procedures": [
+      {"name": "Open inguinal hernia repair", "date": "2026-12-15", "notes": "Spinal anaesthesia. Day-care surgery, discharged the same day."}
+    ],
+    "prescriptions": [
+      {"drug": "Paracetamol", "dose": "650 mg", "frequency": "Three times a day after food", "status": "active", "start": "2026-12-16", "end": "2026-12-20",
+       "prescriber": "Dr. C. Sample, General Surgery (synthetic)", "reason": "Pain after surgery"},
+      {"drug": "Tamsulosin", "dose": "0.4 mg", "frequency": "Once daily at night", "status": "completed", "start": "2019-07", "end": "2019-08",
+       "prescriber": "Family physician (synthetic)", "reason": "To help a kidney stone pass"},
+      {"drug": "Nicotine gum", "dose": "2 mg", "frequency": "When craving, up to 10 a day", "status": "stopped", "start": "2024-02", "end": "2024-05",
+       "prescriber": "Family physician (synthetic)", "reason": "Help to stop smoking", "stop_reason": "Started smoking again"}
+    ]
+  }
+}

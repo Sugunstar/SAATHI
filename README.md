@@ -59,6 +59,21 @@ cp .env.example .env            # then put your key in GEMINI_API_KEY=
 
 Without a key, run with `FAKE_AI=1`. The app then uses canned analysis and random embeddings, so the UI and the rules still work.
 
+## Emotion map (for the judges)
+
+The **Emotion map** tab shows the emotion table on both embedding models side by side: Gemini (`gemini-embedding-2`, 768 dimensions) and NVIDIA NIM (`nemotron-3.5-embed-8b`, 4096 dimensions). Each dot is one of the 86 example sentences, placed on the plane where that model's five emotion centres differ most, with calm on the left and anxious at the top on both maps. Ravi's Days 1–4 are drawn as a path. Type any patient reply and it lands as a ★ on both maps, with both models' emotion scores and closest example sentence. Each map also shows its measured scores (leave-one-out, and the 68-reply test).
+
+Each provider needs its own key to place *new* text; sentences it has embedded before come from the cache. Endpoints: `GET /api/emotion-map`, `POST /api/emotion-map/score`.
+
+## Patient medical history
+
+Each patient has a medical record in its own tables, separate from the check-ins: `profiles` (blood group, height, weight, smoking, alcohol, pregnancy, allergy status), `allergies`, `conditions`, `procedures` (past surgeries) and `prescriptions` (current and past, with why each was stopped). Deleting a patient deletes their record.
+
+- **Validated on every save** (`saathi.models.MedicalRecord`): the allergy status must match the allergy list ("no known allergies" is different from "not recorded"), a stopped prescription needs an end date and a reason, dates must be real.
+- **Saved all or nothing:** `PUT /api/patients/{id}/record` replaces the whole record in one transaction; a failed save leaves the old record untouched.
+- **Shown first in the doctor's panel:** allergies in red, then current medicines, conditions, past surgeries, profile and past prescriptions.
+- **Mock data** for the three demo patients is in `data/medical_records.json` (synthetic). It matches each patient's discharge plan and is added at startup to any patient that has no record yet; an existing record is never overwritten.
+
 ## Switch provider: Gemini or NVIDIA NIM
 
 Everything that calls AI (replies, plans, second look and the emotion embeddings) follows one setting. Put the key and the switch in `.env`:

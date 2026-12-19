@@ -1,12 +1,14 @@
 """Thin HTTP layer over saathi/. Run: uvicorn server:app --reload  (FAKE_AI=1 to work without a key)."""
 import json, os
+from functools import partial
+import numpy as np, yaml
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from saathi import ai, db, pipeline
 from saathi.config import MSG
-from saathi.config import EMOTIONS, EMBED_MODEL, MODELS, PROVIDER
+from saathi.config import EMOTIONS, EMBED_MODEL, MODELS, PROVIDER, CHOICES, table, tag
 from saathi.emotion import EmotionEngine
-from saathi.models import CarePlan, Status
+from saathi.models import CarePlan, MedicalRecord, Status
 
 app = FastAPI(title="SAATHI")
 engine = EmotionEngine.load(ai.embed, EMOTIONS, EMBED_MODEL)   # the active provider's own emotion table
@@ -14,7 +16,13 @@ TEMPLATE = json.load(open("data/fake_checkin.json"))            # full Checkin s
 
 
 def seed():                                                     # no API calls at boot: plans and history come from data/
-    if db.patients(): return
+    if not db.patients(): seed_patients()
+    recs = {k: MedicalRecord(**v) for k, v in json.load(open("data/medical_records.json")).items() if not k.startswith("_")}   # validated
+    for p in db.patients():                                     # also fills existing databases; never overwrites a stored record
+        if p["name"] in recs and not db.q("SELECT 1 FROM profiles WHERE pid=?", p["id"]): db.save_record(p["id"], recs[p["name"]])
+
+
+def seed_patients():
     db.add_patient("Ravi Kumar", 58, "Right total knee replacement", "Type 2 diabetes, hypertension", "hi",
                    CarePlan.model_validate_json(open("data/ravi_plan.json").read()))
     for p in json.load(open("data/seed_patients.json")):
@@ -47,7 +55,14 @@ def patient(pid: int):
     if not p: raise HTTPException(404, "No such patient")
     plan = CarePlan.model_validate_json(p["plan"])
     return summary(p) | {"plan": plan.model_dump(), "today": [t.model_dump() for t in plan.today(p["day"])],
-                         "ask": MSG["ask"][p["lang"]], "history": db.history(pid, all_rows=True)}
+                         "ask": MSG["ask"][p["lang"]], "history": db.history(pid, all_rows=True), "record": db.record(pid).model_dump()}
+
+
+@app.put("/api/patients/{pid}/record")
+def save_record(pid: int, record: MedicalRecord):              # replaces the whole medical history; validated by MedicalRecord
+    try: db.save_record(pid, record)
+    except KeyError: raise HTTPException(404, "No such patient")
+    return db.record(pid).model_dump()
 
 
 @app.post("/api/patients/{pid}/checkin")
@@ -92,6 +107,63 @@ def reset(): db.q("DELETE FROM checkins"); db.q("DELETE FROM patients"); seed();
 
 @app.get("/api/meta")
 def meta(): return {"fake_ai": ai.FAKE, "provider": PROVIDER, "models": MODELS, "embed_model": EMBED_MODEL, "sample_discharge": open("data/ravi_discharge.txt").read()}
+
+
+# ── Emotion map: both providers' emotion tables side by side (for the judges) ──
+MAPS = {}
+
+def emotion_map(p):                                             # engine + the 2-D plane where its 5 emotion centres differ most
+    if p not in MAPS:
+        e = EmotionEngine.load(partial(ai.embed, provider=p), table(p), CHOICES[p]["embed"])
+        mu = e.C.mean(0); V = np.linalg.svd(e.C - mu, full_matrices=False)[2][:2].copy()
+        P = (e.C - mu) @ V.T                                    # same orientation for every provider: calm left, anxious up
+        if P[e.names.index("calm"), 0] > 0: V[0] *= -1
+        if P[e.names.index("anxious"), 1] < 0: V[1] *= -1
+        MAPS[p] = (e, lambda X, mu=mu, V=V: np.round((np.atleast_2d(X) - mu) @ V.T, 4).tolist())
+    return MAPS[p]
+
+def map_metrics(p, e, labels):                                  # leave-one-out on the example sentences + the 68-reply test
+    y = np.array([e.names.index(l) for l in labels]); hits = []
+    for i in range(len(y)):
+        m = np.arange(len(y)) != i
+        C = np.stack([e.A[m & (y == k)].mean(0) for k in range(len(e.names))]); C /= np.linalg.norm(C, axis=1, keepdims=True)   # as the engine
+        hits.append(int(np.argmax(C @ e.A[i])) == y[i])
+    out = {"loo": round(float(np.mean(hits)), 3), "probe": e.W is not None}
+    if os.path.exists(f := f"data/compare_results{tag(p)}.json"):
+        I = json.load(open(f))["items"]; V = lambda i: i["vec"]["top"]
+        out |= {"test_n": len(I), "exact": round(sum(V(i) == i["label"] for i in I) / len(I), 3),
+                "alert": round(sum((V(i) != "calm") == (i["label"] != "calm") for i in I) / len(I), 3),
+                "crisis": f'{sum(V(i) == "crisis" for i in I if i["label"] == "crisis")}/{sum(i["label"] == "crisis" for i in I)}'}
+    return out
+
+
+@app.get("/api/emotion-map")
+def emotion_maps():
+    labels_of = {t: k for k, v in yaml.safe_load(open("data/anchors.yaml")).items() for t in v}
+    script = json.load(open("data/demo_script.json")); out = []
+    for p, c in CHOICES.items():
+        base = {"provider": p, "name": c["name"], "model": c["embed"], "active": p == PROVIDER}
+        try: e, xy = emotion_map(p)
+        except Exception as ex: out.append(base | {"error": str(ex)}); continue
+        labels = [labels_of[t] for t in e.anchors]
+        path = []
+        for d in sorted(script, key=int):                       # Ravi's demo replies, day by day
+            try: r = e.score(script[d]); path.append({"day": int(d), "text": script[d], "xy": xy(e.embed([script[d]])[0])[0], "top": r["top"], "valence": r["valence"]})
+            except Exception: pass                              # not embedded yet and no key: skip the day
+        out.append(base | {"dims": int(e.A.shape[1]), "names": e.names, "metrics": map_metrics(p, e, labels),
+                           "points": [{"xy": q, "label": l, "text": t} for q, l, t in zip(xy(e.A), labels, e.anchors)],
+                           "centres": [{"xy": q, "label": n} for q, n in zip(xy(e.C), e.names)], "path": path})
+    return out
+
+
+@app.post("/api/emotion-map/score")
+def emotion_score(text: str = Body(..., embed=True)):
+    if not text.strip(): raise HTTPException(422, "Empty text")
+    out = {}
+    for p in CHOICES:
+        try: e, xy = emotion_map(p); r = e.score(text.strip()); out[p] = r | {"xy": xy(e.embed([text.strip()])[0])[0]}
+        except Exception as ex: out[p] = {"error": str(ex)[:160]}
+    return out
 
 
 @app.get("/")

@@ -3,18 +3,23 @@ from difflib import SequenceMatcher
 import numpy as np
 from google import genai
 from tenacity import retry, stop_after_attempt, wait_exponential
-from .config import MODELS, EMBED_MODEL, LANGS, PROVIDER
+from .config import MODELS, EMBED_MODEL, LANGS, PROVIDER, CHOICES
 from .models import CarePlan, Checkin, Mood, CLAIMS
 
 FAKE = os.getenv("FAKE_AI") == "1"
 
-def _client():
+def _client(p=PROVIDER):
     if FAKE: return None
-    if PROVIDER == "gemini": return genai.Client()            # reads GEMINI_API_KEY
+    if not os.getenv(CHOICES[p]["key"]): raise RuntimeError(f"{CHOICES[p]['name']} needs {CHOICES[p]['key']} in .env")
+    if p == "gemini": return genai.Client()
     from openai import OpenAI
-    if not os.getenv("NVIDIA_API_KEY"): raise RuntimeError("AI_PROVIDER=nim needs NVIDIA_API_KEY in .env")
     return OpenAI(base_url="https://integrate.api.nvidia.com/v1", api_key=os.environ["NVIDIA_API_KEY"], timeout=60, max_retries=0)   # retries: ours (retry2)
-client = _client()
+client, OTHER = _client(), {}                                 # the active provider's client; others made on first use
+
+def client_for(p):                                            # e.g. the emotion map embeds with both providers
+    if p == PROVIDER: return client
+    if p not in OTHER: OTHER[p] = _client(p)
+    return OTHER[p]
 retry2 = retry(stop=stop_after_attempt(2), wait=wait_exponential(min=1, max=4), reraise=True)
 CACHE = sqlite3.connect(os.getenv("SAATHI_CACHE", "data/gemini_cache.db"), check_same_thread=False)
 CACHE.execute("CREATE TABLE IF NOT EXISTS c(k PRIMARY KEY, v)"); LOCK = threading.Lock()   # sqlite: one thread at a time
@@ -114,19 +119,20 @@ def analyze(reply, plan, day, lang):
 @cached
 @retry2
 def _embed1(t):
-    return client.models.embed_content(model=EMBED_MODEL, contents=f"task: classification | query: {t}",
+    return client_for("gemini").models.embed_content(model=CHOICES["gemini"]["embed"], contents=f"task: classification | query: {t}",
                                        config={"output_dimensionality": 768}).embeddings[0].values
 
 @cached
 @retry2
 def _embed_nim(model, t):                                     # NVIDIA retriever models want input_type; others may reject it
-    return _nim(lambda **kw: client.embeddings.create(model=model, input=[t], encoding_format="float", **kw),
+    return _nim(lambda **kw: client_for("nim").embeddings.create(model=model, input=[t], encoding_format="float", **kw),
                 [{"extra_body": {"input_type": "query", "truncate": "END"}}, {}]).data[0].embedding
 
 def embed_raw(t):                                             # uncached call (comparison script: timing, repeatability)
     return _embed1.__wrapped__(t) if PROVIDER == "gemini" else _embed_nim.__wrapped__(EMBED_MODEL, t)
 
-def embed(texts):                                             # embedding-2: no task_type; a list → ONE vector, so loop
-    one = _embed1 if PROVIDER == "gemini" else (lambda t: _embed_nim(EMBED_MODEL, t))
+def embed(texts, provider=None):                              # embedding-2: no task_type; a list → ONE vector, so loop
+    p = provider or PROVIDER
+    one = _embed1 if p == "gemini" else (lambda t: _embed_nim(CHOICES[p]["embed"], t))
     v = np.random.rand(len(texts), 768) if FAKE else np.array([one(t) for t in texts])
     return v / np.linalg.norm(v, axis=1, keepdims=True)

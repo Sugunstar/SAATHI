@@ -46,6 +46,7 @@ h1{font:600 20px/1.2 var(--ux-font-display);letter-spacing:-.015em} h2{font-weig
 table{width:100%;border-collapse:collapse} th{text-align:left;padding:0 8px 8px} td{padding:10px 8px;border-top:1px solid var(--ux-line);vertical-align:top}
 tbody tr.pick{cursor:pointer} tbody tr.pick:hover{background:var(--ux-surface-2)} tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--ux-accent) 7%,transparent)}
 .num{text-align:right;font-variant-numeric:tabular-nums} .muted{color:var(--ux-ink-3)} .wrap{overflow-x:auto}
+.hist{margin:6px 0 0;padding-left:18px} .hist li{margin:3px 0} .rec h3{font-size:13px;margin:12px 0 2px} details.rec-past summary{cursor:pointer;margin-top:12px;font-size:13px}
 .reasons li{display:grid;align-items:start;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--ux-line)} .reasons li:first-child{border-top:0}
 q{color:var(--ux-ink-2);font-style:italic} .code{font:500 11px var(--ux-font-mono);color:var(--ux-ink-3)}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:var(--ux-gap)} svg text{font:500 10.5px var(--ux-font-mono);fill:var(--ux-ink-3)}
@@ -61,6 +62,12 @@ q{color:var(--ux-ink-2);font-style:italic} .code{font:500 11px var(--ux-font-mon
 .skel{height:120px;border-radius:var(--ux-radius-lg);background:linear-gradient(90deg,var(--ux-raise),var(--ux-surface-2),var(--ux-raise));background-size:200% 100%;animation:sk 1.2s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}.toast{transition:none}}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start} .probe{display:flex;gap:8px;margin-top:12px} .probe input{flex:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px} .legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+svg.map{display:block;width:100%;height:auto;margin-top:10px;background:var(--ux-surface-2);border-radius:10px} svg.map .lbl{font:600 11px var(--ux-font);fill:var(--ux-ink);paint-order:stroke;stroke:var(--ux-surface-2);stroke-width:4px}
+.bars{display:grid;gap:4px;margin-top:10px} .bar{display:grid;grid-template-columns:76px 1fr 38px;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.bar .track{height:8px;border-radius:4px;background:var(--ux-raise);overflow:hidden} .bar b{display:block;height:100%}
+@container (max-width:760px){.maps{grid-template-columns:1fr}}
 @container (max-width:1100px){.split{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}
 @container (max-width:640px){.top{position:static}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.demo{margin-left:0}.form{grid-template-columns:1fr}.hide-sm{display:none}main{padding:12px}}
 </style>
@@ -70,7 +77,7 @@ q{color:var(--ux-ink-2);font-style:italic} .code{font:500 11px var(--ux-font-mon
   <header class="top">
     <div class="brand" title="Surgical Aftercare Assistant That Hears In-language">SAA<span>THI</span></div>
     <nav class="tabs" aria-label="Views">
-      <button data-view="care">Care team</button><button data-view="patient">Patient view</button><button data-view="new">New patient</button>
+      <button data-view="care">Care team</button><button data-view="patient">Patient view</button><button data-view="new">New patient</button><button data-view="map">Emotion map</button>
     </nav>
     <span class="ux-chip">Synthetic sample data</span><span class="ux-chip" data-tone="warning" id="fake" hidden>FAKE_AI mode</span><span class="ux-chip" id="prov"></span>
     <div class="demo" role="group" aria-label="Demo controls">
@@ -136,6 +143,25 @@ async function care() {
   if (S.pid) detail(S.pid);
 }
 
+function recordCard(r) {                                           // medical history: allergies first
+  const pf = r.profile, none = '<p class="muted" style="margin:4px 0 0">None recorded.</p>';
+  const list = (xs, f) => xs.length ? `<ul class="hist">${xs.map(x => `<li>${f(x)}</li>`).join('')}</ul>` : none;
+  const allergies = pf.allergy_status === 'known'
+    ? list(r.allergies, a => `<span class="ux-chip" data-tone="negative">⚠ ${esc(a.substance)}</span> ${esc(a.reaction)} · <b>${esc(a.severity)}</b>${a.noted ? ` · noted ${esc(a.noted)}` : ''}${a.notes ? `<div class="muted">${esc(a.notes)}</div>` : ''}`)
+    : `<p style="margin:4px 0 0"><span class="ux-chip" data-tone="${pf.allergy_status === 'none known' ? 'positive">No known allergies' : 'warning">Allergies not recorded: ask before prescribing'}</span></p>`;
+  const rx = p => `<b>${esc(p.drug)}</b> ${esc(p.dose)}, ${esc(p.frequency)}<div class="muted">${[p.reason, p.start && `from ${p.start}${p.end ? ` to ${p.end}` : ''}`, p.prescriber, p.stop_reason && `stopped: ${p.stop_reason}`].filter(Boolean).map(esc).join(' · ')}</div>`;
+  const facts = [pf.blood_group && `Blood group ${pf.blood_group}`, pf.height_cm && `${pf.height_cm} cm`, pf.weight_kg && `${pf.weight_kg} kg`,
+                 pf.smoking && `Smoking: ${pf.smoking}`, pf.alcohol && `Alcohol: ${pf.alcohol}`, pf.pregnancy && `Pregnancy: ${pf.pregnancy}`, pf.notes].filter(Boolean);
+  const past = r.prescriptions.filter(p => p.status !== 'active');
+  return `<div class="ux-card rec"><h2>Medical history</h2>
+    <h3>Allergies</h3>${allergies}
+    <h3>Current medicines</h3>${list(r.prescriptions.filter(p => p.status === 'active'), rx)}
+    <h3>Conditions</h3>${list(r.conditions, c => `${esc(c.name)} <span class="muted">· ${esc(c.status)}${c.since ? ` since ${esc(c.since)}` : ''}${c.notes ? ` · ${esc(c.notes)}` : ''}</span>`)}
+    <h3>Past surgeries</h3>${list(r.procedures, x => `${esc(x.name)} <span class="muted">${[x.date, x.notes].filter(Boolean).map(esc).join(' · ')}</span>`)}
+    ${facts.length ? `<h3>Profile</h3><p class="muted" style="margin:4px 0 0">${facts.map(esc).join(' · ')}</p>` : ''}
+    <details class="rec-past"><summary>Past prescriptions (${past.length})</summary>${list(past, rx)}</details></div>`;
+}
+
 async function detail(pid) {
   const p = await api('patients/' + pid), H = p.history.filter(h => h.emotion), byDay = {};
   H.forEach(h => byDay[h.day] = h);                                  // latest check-in per day
@@ -150,6 +176,7 @@ async function detail(pid) {
   $('#detail').innerHTML = `<div class="ux-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="font-size:16px">${esc(p.name)}, ${p.age}</h2>
       <p class="sub">${esc(p.surgery)} · ${esc(p.conditions || 'no other conditions')} · Day ${p.day} at home</p></div>${chip(p.status)}</div>
       ${p.checked_in_today ? '' : `<p class="muted" style="margin-top:8px">No check-in yet for day ${p.day}.</p>`}</div>
+    ${recordCard(p.record)}
     <div class="ux-card"><h2>Open flags</h2>${open.length ? `<ul class="reasons" style="margin-top:6px">${reasons}</ul>` : '<p class="muted" style="margin-top:8px">Nothing to review.</p>'}</div>
     <div class="charts">${chart('Mood valence (emotion vector)', days.map(h => ({day: h.day, v: h.emotion.valence})), -1, 1, v => nf.format(v))}
       ${chart('Pain (0–10)', days.filter(h => h.checkin?.pain != null).map(h => ({day: h.day, v: h.checkin.pain})), 0, 10, v => String(v))}</div>`;
@@ -204,9 +231,55 @@ function newPatient() {
   }));
 }
 
+const EMO = {calm: 'var(--ux-positive)', anxious: 'var(--ux-warning)', low_mood: 'var(--ux-accent)', hopeless: '#7a4fc0', crisis: 'var(--ux-negative)'};
+const pct = v => `${Math.round(v * 100)}%`;
+
+async function emotionMap() {                                     // both providers' emotion tables, side by side
+  S.maps = S.maps || await api('emotion-map');
+  $('#app').innerHTML = `<div class="ux-card"><h1>Emotion map: the same emotion table on two embedding models</h1>
+    <p class="sub">Each dot is one of the 86 example sentences, placed by its embedding on the plane where that model's five emotion centres differ most
+      (calm left, anxious up). Large circles are the emotion centres; the dashed line is Ravi's Days 1–4. Type any patient reply to see where both models put it.</p>
+    <form id="probe" class="probe"><input class="ux-input" name="t" aria-label="A patient reply to place on both maps"
+      placeholder="e.g. Kabhi kabhi lagta hai so jaaun aur uthun hi nahi" value="${esc(S.probeText || '')}">
+      <button class="ux-button" data-variant="primary">Place on both maps</button></form>
+    <p class="legend">${Object.keys(EMO).map(k => `<span><i style="background:${EMO[k]}"></i>${MOOD[k]}</span>`).join('')}<span>★ your reply</span><span>● D1–D4 Ravi</span></p></div>
+    <div class="maps">${S.maps.map(mapPanel).join('')}</div>`;
+  $('#probe').onsubmit = e => { e.preventDefault(); const t = e.target.t.value.trim(); if (!t) return;
+    busy(e.target.querySelector('button'), async () => { S.probeText = t; S.probe = await api('emotion-map/score', {text: t}); emotionMap(); }); };
+}
+
+function mapPanel(m) {
+  if (m.error) return `<div class="ux-card"><h2>${esc(m.name)}</h2><p class="muted" style="margin-top:6px">Not available: ${esc(m.error)}</p></div>`;
+  const pr = S.probe && S.probe[m.provider], W = 460, H = 340, pad = 26;
+  const all = [...m.points, ...m.centres, ...m.path].map(p => p.xy).concat(pr && pr.xy ? [pr.xy] : []);
+  const [x0, x1] = [Math.min(...all.map(p => p[0])), Math.max(...all.map(p => p[0]))], [y0, y1] = [Math.min(...all.map(p => p[1])), Math.max(...all.map(p => p[1]))];
+  const X = v => (pad + (v - x0) / (x1 - x0 || 1) * (W - 2 * pad)).toFixed(1), Y = v => (H - pad - (v - y0) / (y1 - y0 || 1) * (H - 2 * pad)).toFixed(1);
+  const star = (cx, cy) => [...Array(10)].map((_, i) => { const r = i % 2 ? 4.5 : 11, a = Math.PI / 5 * i - Math.PI / 2; return `${(+cx + r * Math.cos(a)).toFixed(1)},${(+cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const cy = c => +Y(c.xy[1]), near = c => m.centres.find(o => o !== c && Math.hypot(+X(o.xy[0]) - +X(c.xy[0]), cy(o) - cy(c)) < 40);
+  const label = c => { const x = +X(c.xy[0]), right = x > W - 90, n = near(c), dy = n ? (cy(c) <= cy(n) ? -14 : 22) : 4;   // close centres: higher label above, lower below
+    return `<text class="lbl" x="${right ? x - 12 : x + 12}" y="${+Y(c.xy[1]) + dy}" text-anchor="${right ? 'end' : 'start'}">${MOOD[c.label]}</text>`; };
+  const mt = m.metrics;
+  return `<div class="ux-card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
+      <h2>${esc(m.name)}${m.active ? ' <span class="ux-chip">running the app</span>' : ''}</h2><span class="muted">${esc(m.model)} · ${m.dims} dimensions${mt.probe ? ' · trained probe' : ''}</span></div>
+    <p class="legend"><span class="ux-chip">Leave-one-out ${pct(mt.loo)}</span>${mt.test_n ? `<span class="ux-chip">Test (${mt.test_n} replies): exact ${pct(mt.exact)} · right flag ${pct(mt.alert)} · crisis ${esc(mt.crisis)}</span>` : ''}</p>
+    <svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.name)} emotion map: ${m.points.length} example sentences in 5 emotion clusters${m.path.length ? ", with Ravi's Days 1 to 4" : ''}">
+      ${m.points.map(p => `<circle cx="${X(p.xy[0])}" cy="${Y(p.xy[1])}" r="3.6" fill="${EMO[p.label]}" opacity=".5"><title>${esc(MOOD[p.label])}: ${esc(p.text)}</title></circle>`).join('')}
+      ${m.path.length > 1 ? `<polyline points="${m.path.map(p => X(p.xy[0]) + ',' + Y(p.xy[1])).join(' ')}" fill="none" stroke="var(--ux-ink)" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
+      ${m.centres.map(c => `<circle cx="${X(c.xy[0])}" cy="${Y(c.xy[1])}" r="9" fill="${EMO[c.label]}" stroke="var(--ux-surface)" stroke-width="2"><title>${MOOD[c.label]} centre</title></circle>
+        ${label(c)}`).join('')}
+      ${m.path.map(p => `<g><circle cx="${X(p.xy[0])}" cy="${Y(p.xy[1])}" r="4.5" fill="var(--ux-ink)"/><text class="lbl" x="${+X(p.xy[0]) - 8}" y="${+Y(p.xy[1]) + (p.day % 2 ? -8 : 17)}">D${p.day}</text>
+        <title>Day ${p.day}: ${esc(p.text)} → ${MOOD[p.top]} (mood ${nf.format(p.valence)})</title></g>`).join('')}
+      ${pr && pr.xy ? `<polygon points="${star(X(pr.xy[0]), Y(pr.xy[1]))}" fill="${EMO[pr.top]}" stroke="var(--ux-ink)" stroke-width="1.5"><title>Your reply → ${MOOD[pr.top]}</title></polygon>` : ''}
+    </svg>
+    ${!pr ? '' : pr.error ? `<p class="muted" style="margin-top:10px">Can't place this reply: ${esc(pr.error)}</p>` : `<div class="bars">
+      <p style="margin-bottom:2px"><b>${MOOD[pr.top]}</b> · mood score ${nf.format(pr.valence)} · closest example <q>${esc(pr.nearest)}</q></p>
+      ${m.names.map(n => `<div class="bar"><span>${MOOD[n]}</span><span class="track"><b style="width:${pct(pr.scores[n])};background:${EMO[n]}"></b></span><span>${pct(pr.scores[n])}</span></div>`).join('')}</div>`}
+  </div>`;
+}
+
 function render() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.view === S.view ? 'page' : 'false'));
-  ({care, patient: patientView, new: newPatient})[S.view]().catch(e => $('#app').innerHTML = `<div class="ux-card"><h1>Something went wrong</h1><p class="sub" style="margin-top:6px">${esc(e.message)}</p><button class="ux-button" style="margin-top:10px" onclick="render()">Try again</button></div>`);
+  ({care, patient: patientView, new: newPatient, map: emotionMap})[S.view]().catch(e => $('#app').innerHTML = `<div class="ux-card"><h1>Something went wrong</h1><p class="sub" style="margin-top:6px">${esc(e.message)}</p><button class="ux-button" style="margin-top:10px" onclick="render()">Try again</button></div>`);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { S.view = b.dataset.view; render(); });
 $('#advance').onclick = e => busy(e.target, async () => { await api('demo/advance', {}); toast('Advanced one day: missed check-ins flagged'); render(); });
