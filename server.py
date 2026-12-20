@@ -31,7 +31,7 @@ def seed_patients():
         db.q("UPDATE patients SET day=? WHERE id=?", p["day"], pid)
         for c in p["checkins"]:
             db.q("INSERT INTO checkins(pid,day,reply,checkin,emotion,status,hits) VALUES(?,?,?,?,?,?,?)", pid, c["day"], c["reply"],
-                 json.dumps(TEMPLATE | {"english": c["reply"], "pain": c["pain"], "mood": c["top"], "support_line": ""}),
+                 json.dumps(TEMPLATE | {"english": c["reply"], "pain": c["pain"], "mood": c["top"], "support_line": ""} | c.get("symptoms", {})),
                  json.dumps({"top": c["top"], "valence": c["valence"], "scores": {}, "nearest": ""}), c["status"], json.dumps(c["hits"]))
 seed()
 

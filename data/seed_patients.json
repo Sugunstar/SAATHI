@@ -18,7 +18,7 @@
    "checkins": [
       {"day": 1, "reply": "Pain 4, walked around the house, slept okay", "status": 0, "valence": 0.48, "top": "calm", "pain": 4, "hits": []},
       {"day": 2, "reply": "Pain 3. All good.", "status": 0, "valence": 0.66, "top": "calm", "pain": 3, "hits": []},
-      {"day": 3, "reply": "Pain went up to 6, the area near the cut looks a bit red", "status": 1, "valence": 0.12, "top": "anxious", "pain": 6,
+      {"day": 3, "reply": "Pain went up to 6, the area near the cut looks a bit red", "status": 1, "valence": 0.12, "top": "anxious", "pain": 6, "symptoms": {"wound_redness": true},
        "hits": [{"id": "R-PAIN", "level": 1, "msg": "High or sharply rising pain", "quote": "Pain went up to 6"},
                 {"id": "R-REDNESS", "level": 1, "msg": "Wound redness", "quote": "looks a bit red"}]}]}
 ]

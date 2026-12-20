@@ -6,7 +6,9 @@ DB.execute("PRAGMA foreign_keys = ON"); LOCK = threading.RLock()   # web request
 DB.executescript("""
 CREATE TABLE IF NOT EXISTS patients(id INTEGER PRIMARY KEY, name, age, surgery, conditions, lang, plan, day INT DEFAULT 1);
 CREATE TABLE IF NOT EXISTS checkins(id INTEGER PRIMARY KEY, pid INT, day INT, reply, checkin, emotion,
-                                    status INT, hits, ack INT DEFAULT 0, note);""")
+                                    status INT, hits, ack INT DEFAULT 0, note, message);""")
+if "message" not in {r[1] for r in DB.execute("PRAGMA table_info(checkins)")}:   # older databases: add the column, keep the data
+    DB.execute("ALTER TABLE checkins ADD COLUMN message"); DB.commit()
 # Medical history: separate tables, columns taken from the models so they can't drift; deleting a patient deletes the record
 RECORD = {"allergies": Allergy, "conditions": Condition, "procedures": Procedure, "prescriptions": Prescription}
 for t, M in {"profiles": Profile, **RECORD}.items():
@@ -35,9 +37,9 @@ def history(pid, before=10**9, all_rows=False):                 # default: lates
     rows = q(sql, pid, before, *([] if all_rows else [pid]))
     return [r | {k: j(r[k]) for k in ("checkin", "emotion", "hits")} for r in rows]
 
-def save(pid, day, reply, c, emo, status, hits):
-    q("INSERT INTO checkins(pid,day,reply,checkin,emotion,status,hits) VALUES(?,?,?,?,?,?,?)",
-      pid, day, reply, c and c.model_dump_json(), emo and json.dumps(emo), int(status), json.dumps(hits))
+def save(pid, day, reply, c, emo, status, hits, message=None):   # message: what SAATHI replied to the patient
+    q("INSERT INTO checkins(pid,day,reply,checkin,emotion,status,hits,message) VALUES(?,?,?,?,?,?,?,?)",
+      pid, day, reply, c and c.model_dump_json(), emo and json.dumps(emo), int(status), json.dumps(hits), message)
 
 def review(cid, status, note): q("UPDATE checkins SET ack=1, status=?, note=? WHERE id=?", int(status), note, cid)
 

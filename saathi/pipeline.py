@@ -17,8 +17,9 @@ def run_checkin(pid, reply, engine):
         crisis = any(w in reply.casefold() for w in CRISIS_WORDS) or (emo or {}).get("top") == "crisis"   # vectors: 9/12 vs keywords 0/12
         status, hits = (S.RED if crisis else S.AMBER), [{"id": "C-CRISIS" if crisis else "S-AI-FAIL", "level": 2 if crisis else 1,
                                                          "msg": why + (" (emotion vectors: crisis)" if crisis and emo and emo["top"] == "crisis" else ""), "quote": None}]
-    db.save(pid, day, reply, c, emo, status, hits)
-    return status, hits, message(status, hits, c, plan, day, lang)
+    msg = message(status, hits, c, plan, day, lang)
+    db.save(pid, day, reply, c, emo, status, hits, msg)          # the reply is stored too, so the chat survives reloads
+    return status, hits, msg
 
 def message(status, hits, c, plan, day, lang):
     if any(h["id"] == "C-CRISIS" for h in hits): return MSG["crisis"][lang]

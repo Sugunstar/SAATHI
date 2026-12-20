@@ -53,7 +53,7 @@ q{color:var(--ux-ink-2);font-style:italic} .code{font:500 11px var(--ux-font-mon
 .review{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .review select{width:auto} .review input{flex:1;min-width:140px;width:auto}
 .phone{max-width:460px;width:100%;justify-self:center} .bubble{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}
 .me{background:var(--ux-accent);color:var(--ux-on-accent);justify-self:end;border-bottom-right-radius:4px} .bot{background:var(--ux-raise);border-bottom-left-radius:4px}
-.chat{display:grid;gap:8px;max-height:340px;overflow:auto;padding:4px 0}
+.chat{display:grid;gap:8px;max-height:340px;overflow:auto;padding:4px 0} .syms{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px} .day-sep{justify-self:center;font:500 11px/1.2 var(--ux-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ux-ink-3);margin-top:4px}
 .tasks li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--ux-line)} .tasks li:first-child{border-top:0}
 .form{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} .form label{display:grid;gap:5px} .full{grid-column:1/-1}
 .warn{border-left:3px solid var(--ux-warning);padding:8px 12px;background:color-mix(in srgb,var(--ux-warning) 8%,transparent);border-radius:6px}
@@ -92,7 +92,9 @@ svg.map{display:block;width:100%;height:auto;margin-top:10px;background:var(--ux
   <div class="toast" id="toast" role="status"></div>
 </div>
 <script>
-const $ = s => document.querySelector(s), S = {view: 'care', pid: null, chat: {}, draft: null, meta: {}};
+const $ = s => document.querySelector(s), S = {view: 'care', pid: null, draft: null, meta: {}};
+const remember = () => history.replaceState(null, '', '#' + S.view + (S.pid ? '/' + S.pid : ''));   // a reload stays on this screen and patient
+const pickPid = ps => { if (!ps.some(x => x.id === S.pid)) S.pid = ps[0]?.id ?? null; remember(); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const STATUS = [['positive', '✓ Stable'], ['warning', '▲ Watch'], ['negative', '● Act now']];
 const MOOD = {calm: 'Calm', anxious: 'Anxious', low_mood: 'Low mood', hopeless: 'Hopeless', crisis: 'Crisis'};
@@ -120,7 +122,7 @@ function chart(title, pts, min, max, fmt) {
 }
 
 async function care() {
-  const ps = await api('patients'); S.pid ??= ps[0]?.id;
+  const ps = await api('patients'); pickPid(ps);
   const n = [0, 1, 2].map(s => ps.filter(p => p.status === s).length);
   const rows = ps.map(p => `<tr class="pick" tabindex="0" data-pid="${p.id}" aria-selected="${p.id === S.pid}">
     <td>${chip(p.status)}</td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.surgery)}</div></td><td class="num">${p.day}</td>
@@ -137,7 +139,7 @@ async function care() {
     <thead><tr><th class="ux-label">Status</th><th class="ux-label">Patient</th><th class="ux-label num">Day</th><th class="ux-label hide-sm">Mood</th><th class="ux-label">Top reason</th></tr></thead>
     <tbody>${rows}</tbody></table></div></div><div id="detail" class="stack"><div class="skel"></div></div></section>`;
   document.querySelectorAll('tr.pick').forEach(tr => {
-    const go = () => { S.pid = +tr.dataset.pid; care(); };
+    const go = () => { S.pid = +tr.dataset.pid; remember(); care(); };
     tr.onclick = go; tr.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go());
   });
   if (S.pid) detail(S.pid);
@@ -162,6 +164,19 @@ function recordCard(r) {                                           // medical hi
     <details class="rec-past"><summary>Past prescriptions (${past.length})</summary>${list(past, rx)}</details></div>`;
 }
 
+const SYMS = {fever: ['Fever', 'negative'], wound_redness: ['Wound redness', 'warning'], wound_discharge_or_opening: ['Wound discharge or opening', 'negative'],
+  calf_pain_swelling: ['Calf pain or swelling', 'negative'], chest_pain_or_breathless: ['Chest pain or breathless', 'negative'],
+  poor_appetite: ['Poor appetite', 'warning'], poor_sleep: ['Poor sleep', 'warning'], missed_medicine: ['Missed medicine', 'warning']};
+function symptoms(c) {                                              // everything the patient reported, good or bad
+  const s = [c.pain != null && [`Pain ${c.pain}/10`, c.pain >= 7 ? 'warning' : ''], c.temp_c != null && [`Temperature ${c.temp_c} °C`, c.temp_c >= 38 ? 'negative' : ''],
+             c.sugar_mgdl != null && [`Sugar ${c.sugar_mgdl} mg/dL`, c.sugar_mgdl > 250 ? 'warning' : ''], ...Object.keys(SYMS).filter(k => c[k]).map(k => SYMS[k])].filter(Boolean);
+  return s.length ? s.map(([t, tone]) => `<span class="ux-chip"${tone ? ` data-tone="${tone}"` : ''}>${esc(t)}</span>`).join(' ') : '<span class="muted">No symptoms reported</span>';
+}
+function moodLine(h) {                                              // mood on every check-in, calm or not
+  const c = h.checkin, e = h.emotion; if (!c && !e) return '';
+  return `<div style="margin-top:4px">Mood: <b>${esc(MOOD[c?.mood ?? e.top] ?? c?.mood)}</b>${e ? ` <span class="muted">· emotion vector ${esc(MOOD[e.top])}, mood score ${nf.format(e.valence)}${e.first_reading ? ` · re-read (first said ${esc(MOOD[e.first_reading])})` : ''}</span>` : ''}</div>`;
+}
+
 async function detail(pid) {
   const p = await api('patients/' + pid), H = p.history.filter(h => h.emotion), byDay = {};
   H.forEach(h => byDay[h.day] = h);                                  // latest check-in per day
@@ -178,6 +193,13 @@ async function detail(pid) {
       ${p.checked_in_today ? '' : `<p class="muted" style="margin-top:8px">No check-in yet for day ${p.day}.</p>`}</div>
     ${recordCard(p.record)}
     <div class="ux-card"><h2>Open flags</h2>${open.length ? `<ul class="reasons" style="margin-top:6px">${reasons}</ul>` : '<p class="muted" style="margin-top:8px">Nothing to review.</p>'}</div>
+    <div class="ux-card"><h2>All check-ins</h2>${p.history.length ? `<ul class="reasons" style="margin-top:6px">${[...p.history].reverse().map(h => `<li>${chip(h.status)}<div>
+      <b>Day ${h.day}</b> ${h.reply ? `· <q>${esc(h.reply)}</q>` : '<span class="muted">· no reply</span>'}
+      ${moodLine(h)}${h.checkin ? `<p class="syms">${symptoms(h.checkin)}</p>` : ''}
+      <div class="muted">${[h.hits.length && `flags: ${h.hits.map(x => x.id).join(', ')}`,
+        h.ack && `reviewed${h.note ? ': ' + h.note : ''}`].filter(Boolean).map(esc).join(' · ') || 'no flags'}</div>
+      ${h.message ? `<details><summary class="muted" style="cursor:pointer">What SAATHI replied</summary><p style="white-space:pre-wrap;margin-top:4px">${esc(h.message)}</p></details>` : ''}</div></li>`).join('')}</ul>`
+      : '<p class="muted" style="margin-top:8px">No check-ins yet.</p>'}</div>
     <div class="charts">${chart('Mood valence (emotion vector)', days.map(h => ({day: h.day, v: h.emotion.valence})), -1, 1, v => nf.format(v))}
       ${chart('Pain (0–10)', days.filter(h => h.checkin?.pain != null).map(h => ({day: h.day, v: h.checkin.pain})), 0, 10, v => String(v))}</div>`;
   document.querySelectorAll('form.review').forEach(f => f.onsubmit = e => {
@@ -187,20 +209,23 @@ async function detail(pid) {
 }
 
 async function patientView() {
-  const ps = await api('patients'); S.pid ??= ps[0]?.id;
-  const p = await api('patients/' + S.pid), chat = S.chat[p.id] ??= [];
+  const ps = await api('patients'); pickPid(ps);
+  const p = await api('patients/' + S.pid), rows = p.history.filter(h => h.reply);           // stored on the server: survives reloads
+  const convo = [...new Set([...rows.map(h => h.day), p.day])].sort((a, b) => a - b).map(d =>
+    `<div class="day-sep">Day ${d}${d === p.day ? ' · today' : ''}</div>${d === p.day ? `<div class="bubble bot">${esc(p.ask)}</div>` : ''}` +
+    rows.filter(h => h.day === d).map(h => `<div class="bubble me">${esc(h.reply)}</div>${h.message ? `<div class="bubble bot">${esc(h.message)}</div>` : ''}`).join('')).join('');
   $('#app').innerHTML = `<div><h1>Patient view</h1><p class="sub">What the patient sees: today's plan in their language and a daily check-in they answer in their own words.</p></div>
   <label style="display:grid;gap:5px;max-width:460px;width:100%;justify-self:center"><span class="ux-label">Patient</span><select class="ux-input" id="who">${ps.map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}, day ${x.day}</option>`).join('')}</select></label>
   <section class="ux-card phone stack"><div><span class="ux-label">Day ${p.day} · today's plan</span>
     <ul class="tasks" style="margin-top:6px">${p.today.map(t => `<li><span>${esc(t.text_local)}</span><span class="muted" style="white-space:nowrap">${esc(t.times)}</span></li>`).join('')}</ul></div>
-    <div class="chat" id="chat"><div class="bubble bot">${esc(p.ask)}</div>${chat.map(m => `<div class="bubble ${m.me ? 'me' : 'bot'}">${esc(m.text)}</div>`).join('')}</div>
+    <div class="chat" id="chat">${convo}</div>
     <form id="send" class="stack" style="gap:8px"><label class="ux-label" for="reply">Your reply</label><textarea id="reply" class="ux-input" rows="3" placeholder="Type in any language…" required></textarea>
     <button class="ux-button" data-variant="primary">Send check-in</button></form></section>`;
   $('#chat').scrollTop = 1e9;
   $('#who').onchange = e => { S.pid = +e.target.value; render(); };
   $('#send').onsubmit = e => { e.preventDefault(); busy(e.submitter, async () => {
     const reply = $('#reply').value, r = await api(`patients/${p.id}/checkin`, {reply});
-    chat.push({me: 1, text: reply}, {text: r.message}); toast(`Status: ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
+    toast(`Status: ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
   }); };
 }
 
@@ -278,16 +303,18 @@ function mapPanel(m) {
 }
 
 function render() {
+  remember();
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.view === S.view ? 'page' : 'false'));
-  ({care, patient: patientView, new: newPatient, map: emotionMap})[S.view]().catch(e => $('#app').innerHTML = `<div class="ux-card"><h1>Something went wrong</h1><p class="sub" style="margin-top:6px">${esc(e.message)}</p><button class="ux-button" style="margin-top:10px" onclick="render()">Try again</button></div>`);
+  (async () => ({care, patient: patientView, new: newPatient, map: emotionMap})[S.view]())().catch(e => $('#app').innerHTML = `<div class="ux-card"><h1>Something went wrong</h1><p class="sub" style="margin-top:6px">${esc(e.message)}</p><button class="ux-button" style="margin-top:10px" onclick="render()">Try again</button></div>`);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { S.view = b.dataset.view; render(); });
 $('#advance').onclick = e => busy(e.target, async () => { await api('demo/advance', {}); toast('Advanced one day: missed check-ins flagged'); render(); });
 $('#play').onclick = e => busy(e.target, async () => {
   const pid = S.pid ?? (await api('patients'))[0].id, r = await api('demo/play/' + pid, {});
-  (S.chat[pid] ??= []).push({me: 1, text: r.reply}, {text: r.message}); toast(`Scripted reply → ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
+  toast(`Scripted reply → ${STATUS[r.status][1]}${r.hits.length ? ' · ' + r.hits.map(h => h.id).join(', ') : ''}`); render();
 });
-$('#reset').onclick = e => busy(e.target, async () => { await api('demo/reset', {}); Object.assign(S, {pid: null, chat: {}, draft: null}); toast('Demo reset'); render(); });
+$('#reset').onclick = e => busy(e.target, async () => { await api('demo/reset', {}); Object.assign(S, {pid: null, draft: null}); toast('Demo reset'); render(); });
+{ const [v, id] = location.hash.slice(1).split('/'); if (['care', 'patient', 'new', 'map'].includes(v)) S.view = v; if (+id) S.pid = +id; }
 api('meta').then(m => { S.meta = m; $('#fake').hidden = !m.fake_ai;
   $('#prov').textContent = m.provider === 'nim' ? 'AI: NVIDIA NIM' : 'AI: Gemini'; $('#prov').title = `${m.models[0]} · ${m.embed_model}`; }).finally(render);
 </script>
